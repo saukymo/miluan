@@ -16,5 +16,3 @@
 安装 Rustup 和对应平台的编译工具，运行 `cargo build --release --locked`。macOS 可直接运行 `./macos/install.sh` 打包并安装。
 
 更新 `Cargo.toml` 和 `Cargo.lock` 后推送同版本的 `vX.Y.Z` 标签。[GitHub Actions](https://github.com/saukymo/miluan/actions/workflows/release.yml) 会测试两个平台、打包、用仓库密钥 `MILUAN_UPDATE_KEY` 签署更新清单并发布。在分支上手动运行只测试和打包。
-
-游戏素材归 Valve 及各自权利人所有。资料参考 [迷乱奇境图鉴](https://miluantujian.com/) 和 [Midway Stats](https://midwaystats.com/)。
