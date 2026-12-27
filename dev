@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+// Development uses a separate profile. A bad edit leaves the current window running.
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawn, spawnSync } = require("node:child_process");
+process.chdir(__dirname);
+const exe = path.resolve("target/release/miluan");
+const env = { ...process.env, MILUAN_HOME: process.env.MILUAN_HOME || path.resolve("work/dev") };
+const opts = { env, stdio: "inherit" };
+let pending, current, closing = false;
+function restart() {
+    if (closing) return;
+    const build = spawnSync("cargo", ["build","--release","--locked"], opts);
+    if (build.status !== 0 || spawnSync(exe, ["--check-data"], opts).status !== 0) {
+        console.error("编译或数据校验失败，修正后保存即可重试。");
+        return;
+    }
+    if (current) current.kill("SIGTERM");
+    current = spawn(exe, ["--dev"], opts);
+    const app = current;
+    app.once("exit", (code) => {
+        if (current === app) {
+            current = null;
+            if (code === 0) shutdown();
+        }
+    });
+    console.log("开发版已启动。保存源码或数据可自动重载，按 Ctrl+C 退出。");
+}
+function reload() {
+    clearTimeout(pending);
+    pending = setTimeout(restart, 420);
+}
+const watchers = [
+    ...["src","data"].map(dir => fs.watch(dir, { recursive:true }, (_, name) => {
+        if (!name || /\.(rs|json|png|svg|ico|rc)$/.test(name)) reload();
+    })),
+    fs.watch(".", (_, name) => { if (["Cargo.toml","Cargo.lock","rust-toolchain.toml","build.rs"].includes(name)) reload(); }),
+];
+function shutdown() {
+    closing = true;
+    clearTimeout(pending);
+    watchers.forEach(w => w.close());
+    if (current) current.kill("SIGTERM");
+}
+for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(sig, shutdown);
+restart();

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>CFBundleDisplayName</key><string>奇境手册</string>
+    <key>CFBundleName</key><string>奇境手册</string>
+    <key>CFBundleExecutable</key><string>miluan</string>
+    <key>CFBundleIconFile</key><string>Miluan.icns</string>
+    <key>CFBundleIdentifier</key><string>com.mkdef.miluan</string>
+    <key>CFBundleVersion</key><string>2</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.reference</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
+    <key>NSLocalNetworkUsageDescription</key><string>点击同步 Windows 图鉴时，读取 Windows 主机上的奇境手册图鉴文件。</string>
+</dict>
+</plist>
