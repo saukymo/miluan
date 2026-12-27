@@ -199,6 +199,24 @@ enum Act {
     Short,
     Mark(String),
 }
+enum UpdateState {
+    Idle,
+    Checking,
+    Downloading(String),
+    Installed(String),
+}
+
+impl UpdateState {
+    fn message(&self) -> Option<String> {
+        match self {
+            Self::Idle => None,
+            Self::Checking => Some("正在检查更新…".into()),
+            Self::Downloading(v) => Some(format!("正在下载并安装 v{v}，可继续使用手册")),
+            Self::Installed(v) => Some(format!("已安装 v{v}，下次打开生效")),
+        }
+    }
+}
+
 struct Desk {
     db: Catalog,
     s: Progress,
@@ -211,8 +229,7 @@ struct Desk {
     rate_slider: Entity<SliderState>,
     balance: Entity<InputState>,
     _events: Vec<Subscription>,
-    checking_update: bool,
-    installed_update: bool,
+    update_state: UpdateState,
     update_notice: Option<String>,
     notice: String,
     locked: bool,
@@ -316,8 +333,7 @@ impl Desk {
             rate_slider,
             balance,
             _events: events,
-            checking_update: false,
-            installed_update: false,
+            update_state: UpdateState::Idle,
             update_notice: None,
             notice,
             locked,
@@ -325,29 +341,44 @@ impl Desk {
         }
     }
     fn check_update(&mut self, manual: bool, cx: &mut Context<Self>) {
-        if self.installed_update {
-            self.update_notice = Some("新版已安装，下次打开生效".into());
+        if !matches!(self.update_state, UpdateState::Idle) {
+            self.update_notice = self.update_state.message();
             cx.notify();
             return;
         }
+        self.update_state = UpdateState::Checking;
         if manual {
-            self.update_notice = Some("正在检查更新…".into());
+            self.update_notice = self.update_state.message();
             cx.notify();
         }
-        if self.checking_update {
-            return;
-        }
-        self.checking_update = true;
-        let task = cx.background_spawn(async { updater::update() });
+        let task = cx.background_spawn(async { updater::available() });
         cx.spawn(async move |this, cx| {
-            let result = task.await;
+            let result = match task.await {
+                Ok(Some(release)) => {
+                    if this
+                        .update(cx, |this, cx| {
+                            this.update_state = UpdateState::Downloading(release.version.clone());
+                            this.update_notice = this.update_state.message();
+                            cx.notify();
+                        })
+                        .is_err()
+                    {
+                        return;
+                    }
+                    cx.background_spawn(async move { updater::install_update(release) })
+                        .await
+                        .map(Some)
+                }
+                Ok(None) => Ok(None),
+                Err(e) => Err(e),
+            };
             let _ = this.update(cx, |this, cx| {
-                this.checking_update = false;
+                this.update_state = UpdateState::Idle;
                 let visible = this.update_notice.is_some();
                 this.update_notice = match result {
                     Ok(Some(version)) => {
-                        this.installed_update = true;
-                        Some(format!("已安装 v{version}，下次打开生效"))
+                        this.update_state = UpdateState::Installed(version);
+                        this.update_state.message()
                     }
                     Ok(None) if visible => Some("已是最新版本".into()),
                     Err(e) if visible => Some(format!("更新失败 · {e}")),
@@ -607,7 +638,33 @@ impl Desk {
                 cx,
             ));
         }
-        nav
+        let (label, version) = match &self.update_state {
+            UpdateState::Idle => ("检查更新", env!("CARGO_PKG_VERSION")),
+            UpdateState::Checking => ("检查中…", env!("CARGO_PKG_VERSION")),
+            UpdateState::Downloading(version) => ("下载中…", version.as_str()),
+            UpdateState::Installed(version) => ("已安装", version.as_str()),
+        };
+        nav.child(fill()).child(
+            tap(
+                row()
+                    .flex_none()
+                    .justify_between()
+                    .gap_1()
+                    .px_2()
+                    .py_2()
+                    .rounded_md()
+                    .bg(rgb(PANEL))
+                    .border_1()
+                    .border_color(rgb(LINE))
+                    .child(txt(label, TEAL, 14.))
+                    .child(txt(format!("v{version}"), DIM, 12.)),
+                Act::CheckUpdate,
+                cx,
+            )
+            .tooltip(|w, cx| {
+                gpui_component::tooltip::Tooltip::new("检查并安装新版，下一次打开生效").build(w, cx)
+            }),
+        )
     }
 }
 impl Render for Desk {

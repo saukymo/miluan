@@ -18,7 +18,7 @@
 
 ## 更新与存档
 
-正式版启动时在后台检查 [GitHub Releases](https://github.com/saukymo/miluan/releases/latest)，验证更新签名和文件哈希后自动安装，下次打开生效。点击左上角「奇境手册」可手动检查。使用 `--no-update` 启动可跳过自动检查。
+点击左侧栏底部的「检查更新」可手动检查并安装新版。正式版启动时也会在后台检查 [GitHub Releases](https://github.com/saukymo/miluan/releases/latest)，验证更新签名和文件哈希后自动安装，下次打开生效。使用 `--no-update` 启动可跳过自动检查。
 
 进度保存在本机的 `progress.json`，Windows 位于 `%LOCALAPPDATA%\Miluan`，macOS 位于 `~/Library/Application Support/Miluan`。
 

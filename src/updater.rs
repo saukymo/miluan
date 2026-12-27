@@ -18,9 +18,9 @@ struct Envelope {
 }
 
 #[derive(Deserialize)]
-struct Manifest {
+pub struct Manifest {
     application: String,
-    version: String,
+    pub version: String,
     windows: Asset,
     macos: Asset,
 }
@@ -70,6 +70,38 @@ impl Asset {
     }
 }
 
+#[cfg(any(windows, test))]
+fn https_proxy(settings: &str) -> Option<&str> {
+    let settings = settings.trim();
+    let proxy = if settings.contains('=') {
+        settings.split(';').find_map(|entry| {
+            let (scheme, proxy) = entry.split_once('=')?;
+            scheme
+                .trim()
+                .eq_ignore_ascii_case("https")
+                .then_some(proxy.trim())
+        })?
+    } else {
+        settings
+    };
+    (!proxy.is_empty()).then_some(proxy)
+}
+
+#[cfg(windows)]
+fn system_proxy() -> Option<String> {
+    if env::var_os("HTTPS_PROXY").is_some() || env::var_os("ALL_PROXY").is_some() {
+        return None;
+    }
+    let settings = windows_registry::CURRENT_USER
+        .open(r"Software\Microsoft\Windows\CurrentVersion\Internet Settings")
+        .ok()?;
+    if settings.get_u32("ProxyEnable").ok()? != 1 {
+        return None;
+    }
+    let server = settings.get_string("ProxyServer").ok()?;
+    https_proxy(&server).map(str::to_owned)
+}
+
 fn fetch(path: &str, limit: u64, seconds: &str) -> Result<Vec<u8>> {
     #[cfg(windows)]
     let mut cmd = {
@@ -77,6 +109,9 @@ fn fetch(path: &str, limit: u64, seconds: &str) -> Result<Vec<u8>> {
         let root = env::var_os("SystemRoot").context("缺少 Windows 系统目录")?;
         let mut cmd = Command::new(Path::new(&root).join("System32/curl.exe"));
         cmd.creation_flags(0x08000000);
+        if let Some(proxy) = system_proxy() {
+            cmd.env("HTTPS_PROXY", proxy);
+        }
         cmd
     };
     #[cfg(not(windows))]
@@ -92,7 +127,11 @@ fn fetch(path: &str, limit: u64, seconds: &str) -> Result<Vec<u8>> {
             "--max-redirs",
             "5",
             "--connect-timeout",
-            "8",
+            "12",
+            "--speed-limit",
+            "1024",
+            "--speed-time",
+            "45",
             "--max-time",
             seconds,
             "--max-filesize",
@@ -101,6 +140,10 @@ fn fetch(path: &str, limit: u64, seconds: &str) -> Result<Vec<u8>> {
         .arg(format!("{RELEASES}/{path}"))
         .output()?;
     ensure!(
+        out.status.code() != Some(28),
+        "连接 GitHub 超时，请稍后重试"
+    );
+    ensure!(
         out.status.success() && out.stdout.len() as u64 <= limit,
         "无法下载 GitHub 发布文件"
     );
@@ -108,7 +151,7 @@ fn fetch(path: &str, limit: u64, seconds: &str) -> Result<Vec<u8>> {
 }
 
 fn latest() -> Result<Manifest> {
-    let data = fetch("latest/download/update.json", 16 * 1024, "18")?;
+    let data = fetch("latest/download/update.json", 16 * 1024, "40")?;
     verify_manifest(&data, PUBLIC_KEY)
 }
 
@@ -206,27 +249,28 @@ pub fn supported() -> bool {
         || cfg!(all(windows, target_arch = "x86_64"))
 }
 
-pub fn update() -> Result<Option<String>> {
+pub fn available() -> Result<Option<Manifest>> {
+    let manifest = latest()?;
+    Ok(manifest.is_newer_than(VERSION)?.then_some(manifest))
+}
+
+pub fn install_update(manifest: Manifest) -> Result<String> {
     ensure!(supported(), "当前构建不支持自动更新");
     let exe = env::current_exe()?;
-    let manifest = latest()?;
-    if !manifest.is_newer_than(VERSION)? {
-        return Ok(None);
-    }
     let asset = if cfg!(windows) {
         &manifest.windows
     } else {
         &manifest.macos
     };
     let path = format!("download/v{}/{}", manifest.version, asset.name);
-    let bytes = fetch(&path, asset.size, "180")?;
+    let bytes = fetch(&path, asset.size, "600")?;
     asset.verify(&bytes)?;
     #[cfg(any(
         all(target_os = "macos", target_arch = "aarch64"),
         all(windows, target_arch = "x86_64")
     ))]
     install(&exe, &bytes, &manifest.version)?;
-    Ok(Some(manifest.version))
+    Ok(manifest.version)
 }
 
 #[cfg(test)]
@@ -254,6 +298,17 @@ mod tests {
             serde_json::to_vec(&envelope).unwrap(),
             pair.public_key().as_ref().to_vec(),
         )
+    }
+
+    #[test]
+    fn reads_only_the_proxy_for_https_downloads() {
+        assert_eq!(
+            https_proxy(" proxy.example:8800 "),
+            Some("proxy.example:8800")
+        );
+        assert_eq!(https_proxy("http=one;HTTPS=two;socks=three"), Some("two"));
+        assert_eq!(https_proxy("http=one"), None);
+        assert_eq!(https_proxy("https= "), None);
     }
 
     #[test]
