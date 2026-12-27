@@ -382,37 +382,18 @@ pub fn load(home: &Path) -> Result<Catalog, String> {
 
 #[cfg(target_os = "windows")]
 fn sync_reference() -> Result<(Vec<u8>, &'static str), String> {
-    use std::os::windows::process::CommandExt;
-    // Only the explicit developer sync command needs the project and game files.
+    // Import an existing snapshot without a browser, game installation or runtime tools.
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    let root = exe
+    let path = exe
         .ancestors()
         .skip(1)
         .take(3)
-        .find(|dir| dir.join("tools/update.mjs").is_file() && dir.join("Cargo.toml").is_file())
-        .ok_or("完整同步需要在装有游戏和更新工具的项目目录运行。")?;
-    let out = Command::new("node.exe")
-        .current_dir(root)
-        .args(["tools/update.mjs", "--online"])
-        .creation_flags(0x08000000)
-        .output()
-        .map_err(|e| e.to_string())?;
-    let partial = String::from_utf8_lossy(&out.stdout).contains("REFERENCE_UNCHANGED");
-    if !out.status.success() || partial {
-        let _ = fs::write(root.join("work/sync.log"), &out.stderr);
-    }
-    if !out.status.success() {
-        return Err("更新失败，请查看 work/sync.log".into());
-    }
-    let bytes = fs::read(root.join("data/catalog.json")).map_err(|e| e.to_string())?;
-    Ok((
-        bytes,
-        if partial {
-            "统计已更新，中文图鉴保留上次快照。"
-        } else {
-            "已核对本机图鉴与 N5 统计。"
-        },
-    ))
+        .filter(|dir| dir.join("Cargo.toml").is_file())
+        .map(|dir| dir.join("data/catalog.json"))
+        .find(|file| file.is_file())
+        .ok_or("请在包含 data/catalog.json 的项目目录中同步图鉴。")?;
+    let bytes = fs::read(path).map_err(|e| e.to_string())?;
+    Ok((bytes, "已导入本机图鉴快照。"))
 }
 
 #[cfg(not(target_os = "windows"))]

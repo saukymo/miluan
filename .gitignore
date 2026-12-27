@@ -1,7 +1,7 @@
 /target/
-/node_modules/
 /work/
 /tools/vrf/
+__pycache__/
 /miluan-error.log
 /Miluan.exe
 /data/new-*.json

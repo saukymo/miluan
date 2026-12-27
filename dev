@@ -1,46 +1,56 @@
-#!/usr/bin/env node
-// Development uses a separate profile. A bad edit leaves the current window running.
-const fs = require("node:fs");
-const path = require("node:path");
-const { spawn, spawnSync } = require("node:child_process");
-process.chdir(__dirname);
-const exe = path.resolve("target/release/miluan");
-const env = { ...process.env, MILUAN_HOME: process.env.MILUAN_HOME || path.resolve("work/dev") };
-const opts = { env, stdio: "inherit" };
-let pending, current, closing = false;
-function restart() {
-    if (closing) return;
-    const build = spawnSync("cargo", ["build","--release","--locked"], opts);
-    if (build.status !== 0 || spawnSync(exe, ["--check-data"], opts).status !== 0) {
-        console.error("编译或数据校验失败，修正后保存即可重试。");
-        return;
-    }
-    if (current) current.kill("SIGTERM");
-    current = spawn(exe, ["--dev"], opts);
-    const app = current;
-    app.once("exit", (code) => {
-        if (current === app) {
-            current = null;
-            if (code === 0) shutdown();
-        }
-    });
-    console.log("开发版已启动。保存源码或数据可自动重载，按 Ctrl+C 退出。");
-}
-function reload() {
-    clearTimeout(pending);
-    pending = setTimeout(restart, 420);
-}
-const watchers = [
-    ...["src","data"].map(dir => fs.watch(dir, { recursive:true }, (_, name) => {
-        if (!name || /\.(rs|json|png|svg|ico|rc)$/.test(name)) reload();
-    })),
-    fs.watch(".", (_, name) => { if (["Cargo.toml","Cargo.lock","rust-toolchain.toml","build.rs"].includes(name)) reload(); }),
-];
-function shutdown() {
-    closing = true;
-    clearTimeout(pending);
-    watchers.forEach(w => w.close());
-    if (current) current.kill("SIGTERM");
-}
-for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(sig, shutdown);
-restart();
+#!/usr/bin/env python3
+"""Rebuild on file changes, keeping the last working app open if a build fails."""
+import os
+from pathlib import Path
+import signal
+import subprocess
+import time
+
+os.chdir(Path(__file__).resolve().parent)
+os.environ.setdefault("MILUAN_HOME", str(Path("work/dev").resolve()))
+exe = Path("target/release/miluan.exe" if os.name == "nt" else "target/release/miluan")
+
+
+def snapshot():
+    files = [Path(name) for name in ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "build.rs")]
+    for folder in ("src", "data"):
+        files.extend(path for path in Path(folder).rglob("*")
+                     if path.suffix in {".rs", ".json", ".png", ".svg", ".ico", ".rc", ".keybin"})
+    return {path: path.stat().st_mtime_ns for path in files if path.exists()}
+
+
+def stop(app):
+    if app is not None and app.poll() is None:
+        app.terminate()
+        app.wait()
+
+
+def quit_dev(*_):
+    raise SystemExit
+
+
+signal.signal(signal.SIGTERM, quit_dev)
+if hasattr(signal, "SIGHUP"):
+    signal.signal(signal.SIGHUP, quit_dev)
+app = None
+last = None
+try:
+    while app is None or app.poll() != 0:
+        try:
+            current = snapshot()
+        except FileNotFoundError:
+            continue
+        if current != last:
+            last = current
+            if (subprocess.call(["cargo", "build", "--release", "--locked"]) == 0
+                    and subprocess.call([exe, "--check-data"]) == 0):
+                stop(app)
+                app = subprocess.Popen([exe, "--dev"])
+                print("开发版已启动。保存源码或数据可自动重载，按 Ctrl+C 退出。", flush=True)
+            else:
+                print("编译或数据校验失败，修正后保存即可重试。", flush=True)
+        time.sleep(0.6)
+except KeyboardInterrupt:
+    pass
+finally:
+    stop(app)
