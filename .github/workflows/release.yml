@@ -84,5 +84,5 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" --verify-tag \
             --title "奇境手册 $GITHUB_REF_NAME" --generate-notes \
-            --notes 'Windows x64 请下载 Miluan.exe 直接运行。Apple 芯片 Mac 请下载 Miluan-macOS-arm64.zip，解压后移入「应用程序」。Mac 版采用本地签名，未经 Apple 公证。' \
+            --notes 'Windows x64 请下载 Miluan.exe。Apple 芯片 Mac 请下载 Miluan-macOS-arm64.zip，解压后移入「应用程序」。[首次打开说明](https://github.com/saukymo/miluan#首次打开)' \
             dist/Miluan.exe dist/Miluan-macOS-arm64.zip dist/SHA256SUMS.txt dist/update.json

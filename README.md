@@ -7,6 +7,17 @@
 - [Windows x64](https://github.com/saukymo/miluan/releases/latest/download/Miluan.exe) · 下载后直接运行，无需另拷数据目录。
 - [macOS Apple 芯片](https://github.com/saukymo/miluan/releases/latest/download/Miluan-macOS-arm64.zip) · 解压后将「奇境手册」移到「应用程序」。当前使用本地签名，未经 Apple 公证。
 
+### 首次打开
+
+确认文件来自本仓库的 [Releases](https://github.com/saukymo/miluan/releases)，且系统只提示无法验证发布者时，可按以下步骤打开。
+
+- **Windows** · 在 SmartScreen 提示中选择「更多信息」→「仍要运行」。
+- **macOS** · 先双击应用，再到「系统设置」→「隐私与安全性」→「仍要打开」，按提示确认。
+
+如果系统报告恶意软件或文件损坏，请停止运行。
+
+## 更新与存档
+
 正式版启动时在后台检查 [GitHub Releases](https://github.com/saukymo/miluan/releases/latest)，验证更新签名和文件哈希后自动安装，下次打开生效。点击左上角「奇境手册」可手动检查。使用 `--no-update` 启动可跳过自动检查。
 
 进度保存在本机的 `progress.json`，Windows 位于 `%LOCALAPPDATA%\Miluan`，macOS 位于 `~/Library/Application Support/Miluan`。
