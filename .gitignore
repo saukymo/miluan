@@ -1,0 +1,24 @@
+/target/
+/node_modules/
+/work/
+/tools/vrf/
+/miluan-error.log
+/Miluan.exe
+/data/new-*.json
+*.tmp
+
+/.DS_Store
+/data/.DS_Store
+
+# Local profiles, distribution artifacts and signing material
+.DS_Store
+/dist/
+progress.json
+n5.json
+reference.json
+*.pem
+*.p8
+*.p12
+*.key
+.env
+.env.*

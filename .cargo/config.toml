@@ -1,0 +1,3 @@
+# Include the MSVC runtime when copying the executable to another Windows PC.
+[target.'cfg(all(target_os = "windows", target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]

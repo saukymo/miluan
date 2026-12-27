@@ -1,0 +1,2424 @@
+{
+  "date": "2026-12-26",
+  "picks": {
+    "arc_warden": [
+      {
+        "post": 1146,
+        "rank": 10,
+        "level": 5,
+        "role": "大哥 · 幽魂连射",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_power_treads"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "磁场 冷却时间降低、乱流 冷却时间降低"
+          },
+          {
+            "id": "item_hydras_breath",
+            "mods": ""
+          },
+          {
+            "id": "item_butterfly",
+            "mods": "闪光幽魂 额外技能等级"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "爆火幽魂 闪光幽魂伤害"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "闪光幽魂 额外伤害、爆火幽魂 闪光幽魂伤害、物品基础属性、乱流 冷却时间降低、强化增幅"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_blastfire_wraith",
+          "item_dark_carnival_relic_side_gunner"
+        ]
+      },
+      {
+        "post": 944,
+        "rank": 11,
+        "level": 5,
+        "role": "法系 · 信标炮台",
+        "gear": [
+          {
+            "id": "item_dc_force_boots",
+            "mods": "基恩信标 炮塔数量 ×2、基恩信标 导弹伤害、闪光幽魂 额外伤害"
+          },
+          {
+            "id": "item_manta",
+            "mods": "基恩信标 炮塔数量、基恩信标 导弹伤害"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "乱流 冷却时间降低、闪光幽魂 幽魂攻击作用范围、风暴双雄 持续时间"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "闪光幽魂 冷却时间降低、基恩信标 导弹伤害、乱流 冷却时间降低"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "乱流 冷却时间降低、基恩信标 炮塔数量、闪光幽魂 冷却时间降低、磁场 攻击速度加成、物品基础属性"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "",
+            "basis": "fill",
+            "original": ""
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_deploy_turrets"
+        ]
+      }
+    ],
+    "axe": [
+      {
+        "post": 444,
+        "rank": 28,
+        "level": 5,
+        "role": "前排 · 旋翼反击",
+        "gear": [
+          {
+            "id": "item_ristuls_devotion",
+            "mods": "反击螺旋 额外技能等级、战斗饥渴 冷却时间降低、反击螺旋 范围、反击螺旋 伤害 ×2、强化增幅"
+          },
+          {
+            "id": "item_dc_havoc_hammer",
+            "mods": "一人之军 护甲转为力量、战斗饥渴 持续时间"
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "反击螺旋 伤害 ×4、狂暴旋翼 癫狂持续时间、一人之军 护甲转为力量"
+          },
+          {
+            "id": "item_berserkers_sabatons",
+            "mods": "反击螺旋 伤害 ×2、踏之爪 攻击伤害、物品基础属性 ×2"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "反击螺旋 范围、淘汰之刃 速度提升、反击螺旋 额外技能等级"
+          },
+          {
+            "id": "item_overwhelming_blink",
+            "mods": ""
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_trample_hooves",
+          "item_dark_carnival_relic_raging_rotor"
+        ]
+      },
+      {
+        "post": 398,
+        "rank": 2,
+        "level": 5,
+        "role": "输出 · 图腾螺旋",
+        "gear": [
+          {
+            "id": "item_shivas_guard",
+            "mods": "反击螺旋 范围、战斗饥渴 持续时间"
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "反击螺旋 额外技能等级、尼西埃图腾 击飞伤害 ×2、反击螺旋 范围、强化增幅"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "反击螺旋 伤害、反击螺旋 攻击伤害降低"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "反击螺旋 范围、狂暴旋翼 癫狂持续时间、反击螺旋 伤害"
+          },
+          {
+            "id": "item_dc_paladin_sword",
+            "mods": "反击螺旋 攻击伤害降低、反击螺旋 范围"
+          },
+          {
+            "id": "item_dc_giants_ring",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_reaver"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_nishai_totem",
+          "item_dark_carnival_relic_raging_rotor"
+        ]
+      }
+    ],
+    "bex": [
+      {
+        "post": 511,
+        "rank": 1,
+        "level": 5,
+        "role": "输出 · 魔物引爆",
+        "gear": [
+          {
+            "id": "item_guardian_greaves",
+            "mods": "寰宇魔物 冲击伤害 ×3、胆囊肿胀 冲击伤害和疯狂值、神嚎之沌 持续时间"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "寰宇魔物 冲击伤害、鲸吞 冷却时间降低"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "物品主动技能 ×2、疯狂之渊 额外魔法伤害、物品额外充能"
+          },
+          {
+            "id": "item_dc_timeless_relic",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_dc_fairy_trinket"
+          },
+          {
+            "id": "item_bloodstone",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_vitality_booster"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "寰宇魔物 冲击伤害、胆囊肿胀 冲击伤害和疯狂值、寰宇魔物 魔物生命值、寰宇魔物 冷却时间降低"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_bloated_bilesac"
+        ]
+      },
+      {
+        "post": 1042,
+        "rank": 12,
+        "level": 5,
+        "role": "辅助 · 护盾续航",
+        "gear": [
+          {
+            "id": "item_wind_waker",
+            "mods": "疯狂之渊 额外魔法伤害"
+          },
+          {
+            "id": "item_dc_apex",
+            "mods": "邪异之握 作用范围、鲸吞 伤害"
+          },
+          {
+            "id": "item_guardian_greaves",
+            "mods": "寰宇魔物 冲击伤害、邪异之握 冷却时间降低、鲸吞 伤害、寰宇魔物 额外技能等级"
+          },
+          {
+            "id": "item_bloodstone",
+            "mods": "胆囊肿胀 冲击伤害和疯狂值、邪异之握 额外技能等级、寰宇魔物 冲击伤害、邪异之握 作用范围"
+          },
+          {
+            "id": "item_ristuls_devotion",
+            "mods": "神嚎之沌 持续时间、神嚎之沌 护盾临界值、邪异之握 冷却时间降低、鲸吞 冷却时间降低、鲸吞 伤害、寰宇魔物 冷却时间降低"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "舒格斯尖啸 作用范围、神嚎之沌 护盾临界值"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_fertile_wraps",
+          "item_dark_carnival_relic_bloated_bilesac"
+        ]
+      }
+    ],
+    "crystal_maiden": [
+      {
+        "post": 388,
+        "rank": 15,
+        "level": 5,
+        "role": "法系 · 极寒领域",
+        "gear": [
+          {
+            "id": "item_arcane_blink",
+            "mods": "冰霜新星 额外技能等级"
+          },
+          {
+            "id": "item_shivas_guard",
+            "mods": "极寒领域 冰爆伤害 ×2、冰封禁制 持续时间"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "极寒领域 冷却时间降低、极寒领域 冰爆伤害"
+          },
+          {
+            "id": "item_guardian_greaves",
+            "mods": "蛇发女妖宝石 魔法吸取、极寒领域 冷却时间降低"
+          },
+          {
+            "id": "item_dc_paladin_sword",
+            "mods": "极寒领域 冷却时间降低、极寒领域 冰爆伤害 ×2、冰霜新星 冷却时间降低"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "极寒领域 冰爆伤害 ×3、强化增幅"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_gorgons_gem",
+          "item_dark_carnival_relic_arctic_coat"
+        ]
+      },
+      {
+        "post": 299,
+        "rank": 2,
+        "level": 5,
+        "role": "辅助 · 冰屋保人",
+        "gear": [
+          {
+            "id": "item_wind_waker",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_cyclone"
+          },
+          {
+            "id": "item_dc_apex",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_circlet"
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "物品基础属性 ×2、冰川护体 魔法转为护盾、微型冰屋 额外持续时间、强化增幅、物品主动技能"
+          },
+          {
+            "id": "item_guardian_greaves",
+            "mods": "微型冰屋 额外持续时间 ×4、冰封禁制 持续时间"
+          },
+          {
+            "id": "item_dc_timeless_relic",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_dc_fairy_trinket"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_ogre_axe"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_miniature_igloo"
+        ]
+      }
+    ],
+    "dark_seer": [
+      {
+        "post": 221,
+        "rank": 1,
+        "level": 5,
+        "role": "输出 · 镜像分身",
+        "gear": [
+          {
+            "id": "item_arcane_blink",
+            "mods": "普通一拳 最大眩晕时间"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "离子外壳 每秒伤害、复制之墙 冷却时间降低、真空 伤害、离子外壳 作用范围"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": ""
+          },
+          {
+            "id": "item_dc_timeless_relic",
+            "mods": "离子外壳 每秒伤害、真空 范围"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "真空 范围"
+          },
+          {
+            "id": "item_kaya_and_sange",
+            "mods": "复制之墙 replica_damage_outgoing"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_clasureme_cloak",
+          "item_dark_carnival_relic_pocket_mirror",
+          "item_dark_carnival_relic_aggrons_lucky_tibia"
+        ]
+      },
+      {
+        "post": 1135,
+        "rank": 13,
+        "level": 5,
+        "role": "团队 · 光环清场",
+        "gear": [
+          {
+            "id": "item_shivas_guard",
+            "mods": "奔腾不息 路径作用范围、离子外壳 冷却时间降低"
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "复制之墙 replica_damage_outgoing、尼西埃图腾 眩晕时间、离子外壳 每秒伤害"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "强化增幅、真空 范围、爆炸靴 地雷伤害、奔腾不息 移动速度加成"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "奔腾不息 路径作用范围、离子外壳 作用范围、奔腾不息 路径每秒伤害"
+          },
+          {
+            "id": "item_dc_boots_of_bearing",
+            "mods": "复制之墙 replica_damage_outgoing、真空 冷却时间降低、奔腾不息 额外技能等级、离子外壳 冷却时间降低、奔腾不息 路径作用范围 ×2"
+          },
+          {
+            "id": "item_ristuls_devotion",
+            "mods": "复制之墙 replica_damage_outgoing、复制之墙 冷却时间降低 ×2、复制之墙 伤害、爆炸靴 每颗地雷距离"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_nishai_totem",
+          "item_dark_carnival_relic_proximity_mine"
+        ]
+      }
+    ],
+    "dawnbreaker": [
+      {
+        "post": 792,
+        "rank": 4,
+        "level": 5,
+        "role": "大哥 · 暴击重锤",
+        "gear": [
+          {
+            "id": "item_berserkers_sabatons",
+            "mods": "太阳能电池 持续时间 ×2、熠熠生辉 致命一击伤害、星破天惊 挥击/撞击额外伤害"
+          },
+          {
+            "id": "item_dc_vindicators_axe",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_mask_of_madness"
+          },
+          {
+            "id": "item_watchers_gaze",
+            "mods": "熠熠生辉 致命一击伤害、上界重锤 冷却时间降低"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "物品基础属性、熠熠生辉 致命一击伤害、强化增幅"
+          },
+          {
+            "id": "item_assault",
+            "mods": ""
+          },
+          {
+            "id": "item_dc_paladin_sword",
+            "mods": "熠熠生辉 来自队长的治疗、星破天惊 挥击/撞击范围、太阳能电池 持续时间"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_solar_battery"
+        ]
+      },
+      {
+        "post": 306,
+        "rank": 1,
+        "level": 5,
+        "role": "前排 · 吸血反击",
+        "gear": [
+          {
+            "id": "item_harpoon",
+            "mods": "强化增幅、熠熠生辉 致命一击伤害 ×2、辰星破晓 每层攻击力、熠熠生辉 来自队长的治疗"
+          },
+          {
+            "id": "item_satanic",
+            "mods": "熠熠生辉 来自队长的治疗、向阳铠甲 反击几率"
+          },
+          {
+            "id": "item_watchers_gaze",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_desolator"
+          },
+          {
+            "id": "item_assault",
+            "mods": "熠熠生辉 致命一击伤害"
+          },
+          {
+            "id": "item_berserkers_sabatons",
+            "mods": "熠熠生辉 来自队长的治疗、向阳铠甲 反击几率、太阳能电池 持续时间"
+          },
+          {
+            "id": "item_sange_and_yasha",
+            "mods": "向阳铠甲 反击几率、熠熠生辉 致命一击伤害、物品基础属性"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_sunward_armor",
+          "item_dark_carnival_relic_solar_battery"
+        ]
+      }
+    ],
+    "dazzle": [
+      {
+        "post": 420,
+        "rank": 1,
+        "level": 5,
+        "role": "输出 · 虚无投影",
+        "gear": [
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "薄葬 额外技能等级"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "强化增幅、虚无投影 冷却时间降低、虚无投影 最大持续时间"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_cyclone"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_staff_of_wizardry"
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_power_treads"
+          },
+          {
+            "id": "item_dc_trickster_cloak",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_glimmer_cape"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_aggrons_lucky_tibia",
+          "item_dark_carnival_relic_arcane_bolt",
+          "item_dark_carnival_relic_healing_ward",
+          "item_dark_carnival_relic_supernova"
+        ]
+      },
+      {
+        "post": 601,
+        "rank": 2,
+        "level": 5,
+        "role": "辅助 · 治疗减甲",
+        "gear": [
+          {
+            "id": "item_octarine_core",
+            "mods": "暗影波 冷却时间降低、剧毒之触 每秒伤害、虚无投影 施法距离、虚无徽记 灵魂攻击速度"
+          },
+          {
+            "id": "item_dc_trickster_cloak",
+            "mods": "暗影波 冷却时间降低、暗影波 最大目标数、暗影波 额外技能等级、虚无徽记 灵魂攻击速度、虚无投影 冷却时间降低 ×2、强化增幅"
+          },
+          {
+            "id": "item_watchers_gaze",
+            "mods": ""
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "剧毒之触 目标数、虚无徽记 灵魂攻击速度、暗影波 伤害 ×2、薄葬 额外技能等级、暗影波 最大目标数"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "虚无徽记 灵魂攻击速度"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_lesser_crit"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_nothl_sigil"
+        ]
+      }
+    ],
+    "gyrocopter": [
+      {
+        "post": 532,
+        "rank": 1,
+        "level": 5,
+        "role": "法系 · 僚机弹幕",
+        "gear": [
+          {
+            "id": "item_slippers_of_the_abyss",
+            "mods": "火箭弹幕 范围 ×2、召唤飞弹 打击次数、召唤飞弹 冷却时间降低、火箭弹幕 每秒发射导弹数、物品主动技能"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "火箭弹幕 范围 ×2、强化增幅"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_cyclone"
+          },
+          {
+            "id": "item_kaya_and_sange",
+            "mods": "火箭弹幕 冷却时间降低 ×2、火箭弹幕 每秒发射导弹数"
+          },
+          {
+            "id": "item_dc_paladin_sword",
+            "mods": "骷髅魔典 射手生命值、僚机徽章 僚机数量、火箭弹幕 每秒发射导弹数、召唤飞弹 冷却时间降低"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "火箭弹幕 范围、召唤飞弹 打击次数"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_wingmans_badge",
+          "item_dark_carnival_relic_bone_guard",
+          "item_dark_carnival_relic_shukuchi"
+        ]
+      },
+      {
+        "post": 423,
+        "rank": 6,
+        "level": 5,
+        "role": "大哥 · 侧翼机枪",
+        "gear": [
+          {
+            "id": "item_mjollnir",
+            "mods": ""
+          },
+          {
+            "id": "item_dc_vindicators_axe",
+            "mods": "侧翼机枪 攻击间隔、火箭弹幕 每秒发射导弹数、物品主动技能"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "侧翼机枪 攻击间隔"
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_power_treads"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "加力燃烧器 移动速度（英雄）、物品基础属性、强化增幅"
+          },
+          {
+            "id": "item_hydras_breath",
+            "mods": "追踪导弹 伤害、高射火炮 冷却时间降低"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_eldwurms_heart",
+          "item_dark_carnival_relic_napalm_array"
+        ]
+      }
+    ],
+    "hoodwink": [
+      {
+        "post": 654,
+        "rank": 8,
+        "level": 5,
+        "role": "大哥 · 连发暴击",
+        "gear": [
+          {
+            "id": "item_watchers_gaze",
+            "mods": "爆栗出击 冷却时间降低"
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": "林渊旅人 转向几率、野地奇袭 冷却时间降低、野地奇袭 作用范围、物品额外充能"
+          },
+          {
+            "id": "item_mjollnir",
+            "mods": "密林奔走 移动速度加成"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "种子连发器 爆栗出击几率 ×2"
+          },
+          {
+            "id": "item_hydras_breath",
+            "mods": "野地奇袭 总伤害、野地奇袭 冷却时间降低、爆栗出击 额外伤害"
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "密林奔走 加成持续时间、种子连发器 爆栗出击几率 ×2、野地奇袭 冷却时间降低、强化增幅"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_seed_repeater"
+        ]
+      },
+      {
+        "post": 1113,
+        "rank": 16,
+        "level": 5,
+        "role": "游走 · 林间布雷",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "野地奇袭 总伤害、林渊旅人 转向几率、密林奔走 额外技能等级、野地奇袭 冷却时间降低、密林奔走 移动速度加成"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "密林奔走 移动速度加成、物品额外充能"
+          },
+          {
+            "id": "item_mjollnir",
+            "mods": "林渊旅人 转向几率、密林奔走 移动速度加成、史德利古尔之牙 击杀时最大生命值治疗"
+          },
+          {
+            "id": "item_hydras_breath",
+            "mods": "密林奔走 移动速度加成、针叶铁蒺藜 树木距离"
+          },
+          {
+            "id": "item_hurricane_pike",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_dragon_lance"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "密林奔走 移动速度加成"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_conifer_caltrops",
+          "item_dark_carnival_relic_strygwyrs_tooth"
+        ]
+      }
+    ],
+    "invoker": [
+      {
+        "post": 823,
+        "rank": 1,
+        "level": 5,
+        "role": "法系 · 阳炎轰击",
+        "gear": [
+          {
+            "id": "item_dc_paladin_sword",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_vampire_fangs"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "阳炎冲击 范围、混沌陨石 撞击伤害（火）"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_kaya_and_sange"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "阳炎冲击 冷却时间降低"
+          },
+          {
+            "id": "item_dc_timeless_relic",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_dc_fairy_trinket"
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "阳炎冲击 范围 ×3、强化增幅、混沌陨石 撞击伤害（火）、物品基础属性、阳炎冲击 冷却时间降低"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_overload",
+          "item_dark_carnival_relic_solar_mirror",
+          "item_dark_carnival_relic_gorgons_gem"
+        ]
+      },
+      {
+        "post": 743,
+        "rank": 2,
+        "level": 5,
+        "role": "辅助 · 灵动增益",
+        "gear": [
+          {
+            "id": "item_octarine_core",
+            "mods": "",
+            "basis": "replace",
+            "original": "item_consecrated_wraps"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "急速冷却 冷却时间降低、幽灵漫步 自身速度变化（雷）、灵动迅捷 冷却时间降低"
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "盖斯特的聚焦透镜 攻击伤害 ×3、急速冷却 冷却时间降低、灵动迅捷 攻击速度提升（雷）、物品基础属性"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "熔炉精灵 攻击力（火）、灵动迅捷 攻击速度提升（雷）、寒冰之墙 每秒伤害（火）、急速冷却 冷却时间降低"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "盖斯特的聚焦透镜 攻击伤害 ×2、幽灵漫步 冷却时间降低"
+          },
+          {
+            "id": "item_dc_telescope",
+            "mods": "电磁脉冲 冷却时间降低、灵动迅捷 冷却时间降低、盖斯特的聚焦透镜 攻击伤害"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_emberfall_gauntlets"
+        ]
+      }
+    ],
+    "keeper_of_the_light": [
+      {
+        "post": 979,
+        "rank": 9,
+        "level": 5,
+        "role": "输出 · 光波清场",
+        "gear": [
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "巫师法杖 增强持续时间、灵魂形态 冲击波治疗"
+          },
+          {
+            "id": "item_dc_boots_of_bearing",
+            "mods": "查克拉魔法 冷却时间降低、查克拉魔法 魔法回复、强化增幅、查克拉魔法 冷却时间减少、巫师法杖 每次施法伤害和范围 ×2"
+          },
+          {
+            "id": "item_dc_telescope",
+            "mods": "灵魂形态 持续时间、查克拉魔法 冷却时间减少"
+          },
+          {
+            "id": "item_dc_trickster_cloak",
+            "mods": "灵魂形态 持续时间、灵魂形态 冲击波治疗 ×2、巫师法杖 每次施法伤害和范围"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "物品基础属性"
+          },
+          {
+            "id": "item_dc_timeless_relic",
+            "mods": ""
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_wizards_staff"
+        ]
+      },
+      {
+        "post": 781,
+        "rank": 5,
+        "level": 5,
+        "role": "团队 · 全图打钱",
+        "gear": [
+          {
+            "id": "item_octarine_core",
+            "mods": "灵魂形态 持续时间、查克拉魔法 冷却时间减少"
+          },
+          {
+            "id": "item_dc_force_boots",
+            "mods": "致盲之光 额外技能等级 ×2、致盲之光 持续时间、致盲之光 冷却时间降低、致盲之光 伤害"
+          },
+          {
+            "id": "item_dc_trickster_cloak",
+            "mods": "巫师法杖 每次施法伤害和范围、冲击波 最高伤害、冲击波 距离、巫师法杖 增强持续时间、致盲之光 冷却时间降低"
+          },
+          {
+            "id": "item_dc_apex",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_dc_vambrace"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "查克拉魔法 冷却时间降低 ×3、查克拉魔法 魔法回复 ×2、物品基础属性"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "查克拉魔法 冷却时间减少、查克拉魔法 冷却时间降低、巫师法杖 增强持续时间"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_wizards_staff",
+          "item_dark_carnival_relic_goblins_greed"
+        ]
+      }
+    ],
+    "kez": [
+      {
+        "post": 297,
+        "rank": 1,
+        "level": 5,
+        "role": "大哥 · 飞爪续航",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "利爪飞掷 弹射次数、利爪飞掷 伤害"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "物品基础属性 ×2、强化增幅"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_sange_and_yasha"
+          },
+          {
+            "id": "item_satanic",
+            "mods": "物品基础属性 ×3"
+          },
+          {
+            "id": "item_watchers_gaze",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_desolator"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "利爪飞掷 弹射次数、猛禽之舞 斩击次数"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_nishai_totem",
+          "item_dark_carnival_relic_strygwyrs_tooth",
+          "item_dark_carnival_relic_shopkeepers_favor",
+          "item_dark_carnival_relic_fire_remnant"
+        ]
+      },
+      {
+        "post": 577,
+        "rank": 3,
+        "level": 5,
+        "role": "大哥 · 蝴蝶暴击",
+        "gear": [
+          {
+            "id": "item_wind_waker",
+            "mods": ""
+          },
+          {
+            "id": "item_harpoon",
+            "mods": "回音重斩 攻击伤害、天隼冲击 冷却时间降低"
+          },
+          {
+            "id": "item_swift_blink",
+            "mods": "猛禽之舞 斩击次数"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "渡鸦之纱 冷却时间降低、物品基础属性、强化增幅"
+          },
+          {
+            "id": "item_butterfly",
+            "mods": "尤涅若的太刀 致命一击概率、翔影之钗 冷却时间降低、影武长刀 每秒伤害"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "阿兹瑞斯的长矛 illusion_damage_out_pct"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_juxtapose",
+          "item_dark_carnival_relic_blade_dance"
+        ]
+      }
+    ],
+    "kunkka": [
+      {
+        "post": 372,
+        "rank": 2,
+        "level": 5,
+        "role": "大哥 · 水刀分裂",
+        "gear": [
+          {
+            "id": "item_berserkers_sabatons",
+            "mods": "铁帆弯刀 每层移速和攻击力、潮汐使者 攻击力加成、X标记 移动速度加成 ×2"
+          },
+          {
+            "id": "item_satanic",
+            "mods": "统帅朗姆酒 延后结算伤害"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_cyclone"
+          },
+          {
+            "id": "item_watchers_gaze",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_desolator"
+          },
+          {
+            "id": "item_assault",
+            "mods": "强化增幅、潮汐使者 额外技能等级 ×2"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "统帅朗姆酒 延后结算伤害 ×3"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_claddish_cutlass"
+        ]
+      },
+      {
+        "post": 1003,
+        "rank": 5,
+        "level": 5,
+        "role": "法系 · 舵轮船阵",
+        "gear": [
+          {
+            "id": "item_slippers_of_the_abyss",
+            "mods": "统帅朗姆酒 延后结算伤害、潮汐使者 分裂距离、船长舵轮 持续时间、X标记 返回伤害、洪流 冷却时间降低 ×2"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "潮汐使者 攻击力加成"
+          },
+          {
+            "id": "item_ristuls_devotion",
+            "mods": "潮汐使者 攻击力加成、洪流 作用范围"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "幽灵船 冷却时间降低"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "X标记 返回伤害"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "幽灵船 额外技能等级、幽灵船 作用宽度、幽灵船 炮弹伤害、强化增幅"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_captains_wheel",
+          "item_dark_carnival_relic_aggrons_lucky_tibia"
+        ]
+      }
+    ],
+    "largo": [
+      {
+        "post": 1008,
+        "rank": 2,
+        "level": 5,
+        "role": "前排 · 蛙力重击",
+        "gear": [
+          {
+            "id": "item_dc_force_boots",
+            "mods": "蛙力千钧 冷却时间降低、蛙力千钧 每次践踏伤害"
+          },
+          {
+            "id": "item_ristuls_devotion",
+            "mods": "蛙力千钧 冷却时间降低、大屿灵药 治疗、蛙力千钧 每次践踏伤害"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "大屿灵药 治疗、蛙力千钧 每次践踏伤害"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "大屿灵药 治疗、动人之舐 额外生命恢复"
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_consecrated_wraps"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "蛙力千钧 额外技能等级、基本法则之线 移动速度加成"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_old_pebble",
+          "item_dark_carnival_relic_bristleback",
+          "item_dark_carnival_relic_tether"
+        ]
+      },
+      {
+        "post": 392,
+        "rank": 1,
+        "level": 5,
+        "role": "辅助 · 肉盾光环",
+        "gear": [
+          {
+            "id": "item_ristuls_devotion",
+            "mods": "安可 额外持续时间"
+          },
+          {
+            "id": "item_dc_boots_of_bearing",
+            "mods": "魔霭面纱 最大生命值护盾、巨腹闪电战 伤害、大屿灵药 治疗 ×2、疾步生风 移动速度、安可 额外持续时间"
+          },
+          {
+            "id": "item_dc_trickster_cloak",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_glimmer_cape"
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "物品基础属性、魔霭面纱 护盾转为伤害、魔霭面纱 最大生命值护盾、强化增幅"
+          },
+          {
+            "id": "item_dc_vermillion_robe",
+            "mods": ""
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": ""
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_veil_of_avernus",
+          "item_dark_carnival_relic_bristleback"
+        ]
+      }
+    ],
+    "legion_commander": [
+      {
+        "post": 129,
+        "rank": 1,
+        "level": 5,
+        "role": "大哥 · 压倒暴击",
+        "gear": [
+          {
+            "id": "item_satanic",
+            "mods": "压倒性优势 每个小兵提供伤害"
+          },
+          {
+            "id": "item_berserkers_sabatons",
+            "mods": "格斗士集结！ 范围、强攻 移动速度加成、古铜军团徽章 优势效果 ×2、压倒性优势 冷却时间降低、强攻 生命恢复"
+          },
+          {
+            "id": "item_bfury",
+            "mods": "迎难而战！ 护甲、古铜军团徽章 优势效果"
+          },
+          {
+            "id": "item_watchers_gaze",
+            "mods": "压倒性优势 护盾持续时间、强攻 移动速度加成、勇气之霎 攻击伤害"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "物品基础属性 ×2、强化增幅"
+          },
+          {
+            "id": "item_sange_and_yasha",
+            "mods": "格斗士集结！ 范围、压倒性优势 每个单位提供护盾"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_bronze_legion_emblem"
+        ]
+      },
+      {
+        "post": 140,
+        "rank": 3,
+        "level": 5,
+        "role": "辅助 · 群体强攻",
+        "gear": [
+          {
+            "id": "item_black_king_bar",
+            "mods": "强攻 生命恢复"
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "勇气之霎 攻击伤害、强攻 生命恢复、强攻 移动速度加成"
+          },
+          {
+            "id": "item_ristuls_devotion",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_voodoo_mask"
+          },
+          {
+            "id": "item_dc_apex",
+            "mods": "强攻 持续时间、强攻 额外技能等级、焚火烙印 恢复转为伤害 ×2、强化增幅"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "焚火烙印 恢复转为伤害"
+          },
+          {
+            "id": "item_assault",
+            "mods": "",
+            "basis": "fill",
+            "original": ""
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_pyrebrand"
+        ]
+      }
+    ],
+    "lina": [
+      {
+        "post": 237,
+        "rank": 2,
+        "level": 5,
+        "role": "大哥 · 炽魂连射",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "龙破斩 宽度、炽魂 最大叠加数、龙破斩 额外技能等级、光击阵 冷却时间降低"
+          },
+          {
+            "id": "item_hydras_breath",
+            "mods": "光击阵 作用范围 ×3"
+          },
+          {
+            "id": "item_satanic",
+            "mods": ""
+          },
+          {
+            "id": "item_butterfly",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_quarterstaff"
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": "光击阵 伤害、炽魂 最大叠加数"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "物品基础属性 ×2、强化增幅"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_smoldering_soul",
+          "item_dark_carnival_relic_moon_glaive",
+          "item_dark_carnival_relic_old_pebble"
+        ]
+      },
+      {
+        "post": 320,
+        "rank": 5,
+        "level": 5,
+        "role": "法系 · 神灭连斩",
+        "gear": [
+          {
+            "id": "item_wind_waker",
+            "mods": "神灭斩 伤害"
+          },
+          {
+            "id": "item_bloodstone",
+            "mods": "神灭斩 冷却时间降低、慢热 燃烧伤害、神灭斩 伤害"
+          },
+          {
+            "id": "item_yasha_and_kaya",
+            "mods": "慢热 燃烧伤害、碎裂之矢 额外光束数量 ×2、强化增幅"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "慢热 燃烧伤害、神灭斩 冷却时间降低"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "神灭斩 伤害、碎裂之矢 额外光束数量、强化增幅"
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_power_treads"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_splintered_bolt"
+        ]
+      }
+    ],
+    "marci": [
+      {
+        "post": 660,
+        "rank": 3,
+        "level": 5,
+        "role": "大哥 · 怒拳连打",
+        "gear": [
+          {
+            "id": "item_berserkers_sabatons",
+            "mods": "物品主动技能、风暴束衣 脉冲冷却时间减少、回身踢 撞击伤害、回身踢 施法距离、怒拳破 持续时间、怒拳破 冷却时间降低"
+          },
+          {
+            "id": "item_dc_paladin_sword",
+            "mods": "特快专递 范围"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "物品基础属性 ×2、强化增幅"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": ""
+          },
+          {
+            "id": "item_dc_minotaur_horn",
+            "mods": "回身踢 冷却时间降低"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": ""
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_tempest_wraps",
+          "item_dark_carnival_relic_kazurai_katana"
+        ]
+      },
+      {
+        "post": 576,
+        "rank": 14,
+        "level": 5,
+        "role": "辅助 · 护卫增伤",
+        "gear": [
+          {
+            "id": "item_greater_crit",
+            "mods": "护卫术 攻击力加成"
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "护卫术 攻击力加成 ×2、过肩摔 减速持续时间、护卫术 共用护盾数值、护卫术 吸血"
+          },
+          {
+            "id": "item_dc_paladin_sword",
+            "mods": "强化增幅 ×2、皇家护卫肩带 护盾系数、物品基础属性"
+          },
+          {
+            "id": "item_harpoon",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_echo_sabre"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_ogre_axe"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_cyclone"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_royal_escort_sash",
+          "item_dark_carnival_relic_tag_team"
+        ]
+      }
+    ],
+    "mars": [
+      {
+        "post": 223,
+        "rank": 11,
+        "level": 5,
+        "role": "输出 · 双墙清场",
+        "gear": [
+          {
+            "id": "item_dc_paladin_sword",
+            "mods": "热血竞技场 击杀后攻击力"
+          },
+          {
+            "id": "item_berserkers_sabatons",
+            "mods": "大角斗场 额外竞技场持续时间 ×2、强化增幅 ×2、无畏 每个单位提供生命恢复、物品基础属性"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "热血竞技场 冷却时间降低 ×3"
+          },
+          {
+            "id": "item_dc_timeless_relic",
+            "mods": "热血竞技场 战矛伤害、热血竞技场 击杀后攻击力 ×2"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "热血竞技场 战矛伤害、热血竞技场 冷却时间降低 ×3"
+          },
+          {
+            "id": "item_dc_penta_edged_sword",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_broom_handle"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_colosseum"
+        ]
+      },
+      {
+        "post": 400,
+        "rank": 5,
+        "level": 5,
+        "role": "辅助 · 战旗治疗",
+        "gear": [
+          {
+            "id": "item_ristuls_devotion",
+            "mods": "无畏 每个单位提供生命恢复、神之谴戒 冷却时间降低、热血竞技场 冷却时间降低、神之谴戒 对队长和首领的额外伤害、热血竞技场 击杀后攻击力 ×2"
+          },
+          {
+            "id": "item_dc_vermillion_robe",
+            "mods": "青蛙铃铛 巨腹闪电战伤害、热血竞技场 冷却时间降低、热血竞技场 友军生命恢复"
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "热血竞技场 冷却时间降低、军团战旗 士兵额外伤害、战神迅矛 眩晕时间 ×2、神之谴戒 对队长和首领的额外伤害"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "无畏 每个单位提供生命恢复、护身甲盾 额外技能等级、神之谴戒 致命一击伤害"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "热血竞技场 友军生命恢复、神之谴戒 致命一击伤害"
+          },
+          {
+            "id": "item_berserkers_sabatons",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_phase_boots"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_legion_standard",
+          "item_dark_carnival_relic_froglings",
+          "item_dark_carnival_relic_purification"
+        ]
+      }
+    ],
+    "mirana": [
+      {
+        "post": 984,
+        "rank": 4,
+        "level": 5,
+        "role": "大哥 · 弩炮连射",
+        "gear": [
+          {
+            "id": "item_wind_waker",
+            "mods": ""
+          },
+          {
+            "id": "item_satanic",
+            "mods": "月神之箭 冷却时间降低"
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "太阳金辉 冷却时间降低 ×2、太阳金辉 总持续时间、月神之箭 冷却时间降低"
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": "太阳金辉 冷却时间降低、旭日箭袋 箭袋加成、物品额外充能"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "太阳金辉 最大攻击速度、物品基础属性"
+          },
+          {
+            "id": "item_moon_shard",
+            "mods": "月神之箭 冷却时间降低"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_sunburst_quiver",
+          "item_dark_carnival_relic_moonstrider_saddle"
+        ]
+      },
+      {
+        "post": 528,
+        "rank": 9,
+        "level": 5,
+        "role": "辅助 · 金辉常驻",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "跳跃 移动速度加成、跳跃 额外技能等级、天界箭袋 冷却时间降低、太阳金辉 冷却时间降低"
+          },
+          {
+            "id": "item_satanic",
+            "mods": "太阳金辉 额外技能等级、太阳金辉 最大攻击速度、强化增幅"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "太阳金辉 最大攻击速度、太阳金辉 冷却时间降低、太阳金辉 总持续时间、强化增幅"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_yasha"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "",
+            "basis": "replace",
+            "original": "item_ristuls_devotion"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "太阳金辉 冷却时间降低"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_sunburst_quiver",
+          "item_dark_carnival_relic_aggrons_lucky_tibia",
+          "item_dark_carnival_relic_shopkeepers_favor"
+        ]
+      }
+    ],
+    "muerta": [
+      {
+        "post": 135,
+        "rank": 1,
+        "level": 5,
+        "role": "法系 · 唤魂陨星",
+        "gear": [
+          {
+            "id": "item_starforge",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_meteor_hammer"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "唤魂 冷却时间降低、唤魂 额外技能等级、大魔导师法杖 每层奇心增益/减益持续时间"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "强化增幅、物品基础属性 ×2"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "神枪在手 触发几率"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "神枪在手 触发几率、唤魂 亡魂数量"
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_power_treads"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_curiosity"
+        ]
+      },
+      {
+        "post": 157,
+        "rank": 17,
+        "level": 5,
+        "role": "大哥 · 双枪弩炮",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "超自然 每关技能增强 ×2、神枪在手 触发几率、神枪在手 额外伤害"
+          },
+          {
+            "id": "item_mjollnir",
+            "mods": "弹无虚发 每秒跳弹扩展范围"
+          },
+          {
+            "id": "item_dc_princes_knife",
+            "mods": "弹无虚发 每秒跳弹扩展范围"
+          },
+          {
+            "id": "item_dc_paladin_sword",
+            "mods": "超自然 每关技能增强"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "神枪在手 触发几率"
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": "超自然 每关技能增强、神枪在手 触发几率"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_deadeye_flintlocks",
+          "item_dark_carnival_relic_side_gunner",
+          "item_dark_carnival_relic_healing_hammer"
+        ]
+      }
+    ],
+    "oracle": [
+      {
+        "post": 863,
+        "rank": 8,
+        "level": 5,
+        "role": "输出 · 信标炮台",
+        "gear": [
+          {
+            "id": "item_octarine_core",
+            "mods": "涤罪之焰 伤害"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "涤罪之焰 伤害"
+          },
+          {
+            "id": "item_guardian_greaves",
+            "mods": "强化增幅、基恩信标 导弹伤害、基恩信标 炮塔数量 ×3"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "命运敕令 攻击力/技能伤害降低"
+          },
+          {
+            "id": "item_bloodstone",
+            "mods": "涤罪之焰 冷却时间降低、命运敕令 持续时间、占卜师牌组 塔罗牌加成 ×2"
+          },
+          {
+            "id": "item_ethereal_blade",
+            "mods": "基恩信标 炮塔数量"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_deploy_turrets"
+        ]
+      },
+      {
+        "post": 785,
+        "rank": 9,
+        "level": 5,
+        "role": "辅助 · 织焰治疗",
+        "gear": [
+          {
+            "id": "item_guardian_greaves",
+            "mods": "占卜师牌组 塔罗牌加成、气运之末 冷却时间降低、气运之末 伤害、涤罪之焰 伤害"
+          },
+          {
+            "id": "item_bloodstone",
+            "mods": "虚妄之诺 结算治疗增强、天命之雨 冷却时间降低、天命之雨 每秒伤害/治疗、命运敕令 AbilityChargeRestoreTime、强化增幅"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "命运敕令 施法距离"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "气运之末 冷却时间降低、气运之末 伤害、天命之雨 冷却时间降低"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": ""
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_pipe"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_pyromancers_flint",
+          "item_dark_carnival_relic_stormcrafters_armor",
+          "item_dark_carnival_relic_deploy_turrets"
+        ]
+      }
+    ],
+    "shredder": [
+      {
+        "post": 1012,
+        "rank": 13,
+        "level": 5,
+        "role": "输出 · 信标炮台",
+        "gear": [
+          {
+            "id": "item_wind_waker",
+            "mods": "基恩信标 导弹伤害、锯齿飞轮 作用范围、暴露疗法 魔法回复"
+          },
+          {
+            "id": "item_bloodstone",
+            "mods": "伐木锯链 范围、死亡旋风 伤害、伐木锯链 冷却时间降低 ×2、伐木锯链 施法距离"
+          },
+          {
+            "id": "item_kaya_and_sange",
+            "mods": "伐木锯链 施法距离、锯齿飞轮 作用范围"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "喷火装置 持续时间、物品基础属性、伐木锯链 冷却时间降低"
+          },
+          {
+            "id": "item_dc_timeless_relic",
+            "mods": "死亡旋风 冷却时间降低"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "基恩信标 炮塔数量 ×2、基恩信标 导弹伤害、强化增幅"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_deploy_turrets"
+        ]
+      },
+      {
+        "post": 266,
+        "rank": 2,
+        "level": 5,
+        "role": "辅助 · 锯链护盾",
+        "gear": [
+          {
+            "id": "item_dc_force_boots",
+            "mods": "生命锯链 护盾强度、伐木锯链 范围、伐木锯链 冷却时间降低 ×2、强化增幅"
+          },
+          {
+            "id": "item_shivas_guard",
+            "mods": "",
+            "basis": "replace",
+            "original": "item_consecrated_wraps"
+          },
+          {
+            "id": "item_dc_vermillion_robe",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_radiance"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "生命锯链 护盾强度、物品基础属性 ×2、死亡旋风 伤害"
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_pipe"
+          },
+          {
+            "id": "item_dc_apex",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_dc_vambrace"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_lifeline_chain"
+        ]
+      }
+    ],
+    "snapfire": [
+      {
+        "post": 983,
+        "rank": 2,
+        "level": 5,
+        "role": "大哥 · 弩炮铁手",
+        "gear": [
+          {
+            "id": "item_slippers_of_the_abyss",
+            "mods": "霹雳铁手 攻击次数 ×3、霹雳铁手 每次射击基础伤害、强化增幅"
+          },
+          {
+            "id": "item_satanic",
+            "mods": "猎枪 最高伤害增强"
+          },
+          {
+            "id": "item_watchers_gaze",
+            "mods": "猎枪 最高伤害增强、霹雳铁手 每次射击基础伤害"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "物品基础属性 ×2、强化增幅"
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": "霹雳铁手 每次射击基础伤害、霹雳铁手 冷却时间降低、物品额外充能"
+          },
+          {
+            "id": "item_hydras_breath",
+            "mods": "霹雳铁手 冷却时间降低 ×2、霹雳铁手 每次射击基础伤害、光之球 最高幽魂数量"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_wisp_spirits",
+          "item_dark_carnival_relic_spread_shooter"
+        ]
+      },
+      {
+        "post": 261,
+        "rank": 1,
+        "level": 5,
+        "role": "团队 · 散射减甲",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "霹雳铁手 每次射击基础伤害 ×3、散射铁手 额外目标数、霹雳铁手 攻击次数、猎枪 最高伤害增强"
+          },
+          {
+            "id": "item_satanic",
+            "mods": "散射铁手 额外目标数、霹雳铁手 攻击次数、霹雳铁手 额外技能等级"
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": "猎枪 最高伤害增强、霹雳铁手 攻击次数、霹雳铁手 每次射击基础伤害"
+          },
+          {
+            "id": "item_hydras_breath",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_specialists_array"
+          },
+          {
+            "id": "item_dc_apex",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_circlet"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "霹雳铁手 额外技能等级、强化增幅"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_spread_shooter"
+        ]
+      }
+    ],
+    "sniper": [
+      {
+        "post": 1013,
+        "rank": 4,
+        "level": 5,
+        "role": "大哥 · 弹射弩炮",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "瞄准 持续时间 ×2、暗杀 冷却时间降低、银夜战刃 弹跳次数、榴霰弹 作用范围、基恩瞄准镜 额外伤害"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "物品基础属性、强化增幅"
+          },
+          {
+            "id": "item_moon_shard",
+            "mods": "瞄准 主动效果攻击距离加成"
+          },
+          {
+            "id": "item_watchers_gaze",
+            "mods": "银夜战刃 弹跳次数、榴霰弹 伤害、银夜战刃 每次弹跳伤害损失、基恩瞄准镜 额外伤害"
+          },
+          {
+            "id": "item_dc_vindicators_axe",
+            "mods": ""
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": ""
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_moon_glaive"
+        ]
+      },
+      {
+        "post": 271,
+        "rank": 2,
+        "level": 5,
+        "role": "辅助 · 榴霰清场",
+        "gear": [
+          {
+            "id": "item_hurricane_pike",
+            "mods": "榴霰弹 作用范围、榴霰弹 额外技能等级、榴霰弹 伤害、暗杀 冷却时间降低"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_cyclone"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "",
+            "basis": "replace",
+            "original": "item_octarine_core"
+          },
+          {
+            "id": "item_slippers_of_the_abyss",
+            "mods": "榴霰弹 作用范围 ×3、暗杀 伤害、邪恶之颚 每个队长最大生命值"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "基恩瞄准镜 额外伤害、榴霰弹 AbilityChargeRestoreTime、榴霰弹 作用范围、邪恶之颚 每个队长最大生命值"
+          },
+          {
+            "id": "item_kaya_and_sange",
+            "mods": "",
+            "basis": "replace",
+            "original": "item_dark_carnival_unwavering_condition"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_flak_bombs",
+          "item_dark_carnival_relic_jaw_of_the_vile",
+          "item_dark_carnival_relic_lightning_hands",
+          "item_dark_carnival_relic_kazurai_katana"
+        ]
+      }
+    ],
+    "spirit_breaker": [
+      {
+        "post": 817,
+        "rank": 1,
+        "level": 5,
+        "role": "输出 · 重击单通",
+        "gear": [
+          {
+            "id": "item_dc_paladin_sword",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_lifesteal"
+          },
+          {
+            "id": "item_ristuls_devotion",
+            "mods": "幽冥一击 冷却时间降低"
+          },
+          {
+            "id": "item_dc_apex",
+            "mods": "巨力重击 额外技能等级"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "狂乱哨声 最大额外冲刺次数"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "巨力重击 对减益免疫的额外伤害、物品基础属性 ×2、强化增幅 ×2"
+          },
+          {
+            "id": "item_slippers_of_the_abyss",
+            "mods": "幽冥一击 额外伤害 ×2、神行太保 英雄移动速度"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_frenzied_whistle",
+          "item_dark_carnival_relic_planeshifting_gauntlets"
+        ]
+      },
+      {
+        "post": 843,
+        "rank": 16,
+        "level": 5,
+        "role": "游走 · 冲刺清场",
+        "gear": [
+          {
+            "id": "item_wind_waker",
+            "mods": "威吓 持续时间、威吓 移动速度提升"
+          },
+          {
+            "id": "item_slippers_of_the_abyss",
+            "mods": "暗影冲刺 冲刺移速加成 ×2、物品主动技能、幽冥一击 施法距离、强化增幅"
+          },
+          {
+            "id": "item_ristuls_devotion",
+            "mods": "神行太保 英雄移动速度、巨力重击 移动速度转为伤害、幽冥一击 冷却时间降低、威吓 冷却时间降低、威吓 持续时间"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "巨力重击 对减益免疫的额外伤害 ×2、暗影冲刺 冷却时间降低、暗影冲刺 冲刺移速加成 ×2"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "威吓 移动速度提升、巨力重击 重击概率"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "威吓 移动速度提升 ×2"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_caustic_finale",
+          "item_dark_carnival_relic_goblins_greed",
+          "item_dark_carnival_relic_imperators_regalia",
+          "item_dark_carnival_relic_tailwind"
+        ]
+      }
+    ],
+    "techies": [
+      {
+        "post": 1120,
+        "rank": 7,
+        "level": 5,
+        "role": "输出 · 连环电击",
+        "gear": [
+          {
+            "id": "item_dc_boots_of_bearing",
+            "mods": "活性电击 伤害 ×3、爆破起飞！ 冷却时间降低、粘性炸弹 伤害、备用线圈 攻击间隔、强化增幅"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "",
+            "basis": "replace",
+            "original": "item_solar_crest"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "备用线圈 攻击间隔、爆破起飞！ 冷却时间降低"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": ""
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": ""
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "备用线圈 攻击间隔、活性电击 效果持续时间"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_spare_coil"
+        ]
+      },
+      {
+        "post": 684,
+        "rank": 18,
+        "level": 5,
+        "role": "辅助 · 电击护卫",
+        "gear": [
+          {
+            "id": "item_dc_force_boots",
+            "mods": "活性电击 移动速度加成 ×2"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "粘性炸弹 冷却时间降低、感应地雷 爆炸范围"
+          },
+          {
+            "id": "item_necronomicon_4",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_necronomicon"
+          },
+          {
+            "id": "item_dc_trickster_cloak",
+            "mods": "粘性炸弹 粘附作用范围 ×3、粘性炸弹 伤害、粘性炸弹 冷却时间降低、活性电击 移动速度加成、物品额外充能"
+          },
+          {
+            "id": "item_dc_arcanists_armor",
+            "mods": "活性电击 移动速度加成、粘性炸弹 伤害、物品基础属性、物品主动技能"
+          },
+          {
+            "id": "item_wand_of_the_brine",
+            "mods": "爆破起飞！ 爆炸范围、同归于尽 魔法值转为恢复"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_bombastic_ordnance",
+          "item_dark_carnival_relic_unicycle",
+          "item_dark_carnival_relic_fire_remnant"
+        ]
+      }
+    ],
+    "troll_warlord": [
+      {
+        "post": 645,
+        "rank": 1,
+        "level": 5,
+        "role": "大哥 · 飞斧连击",
+        "gear": [
+          {
+            "id": "item_greater_crit",
+            "mods": "狂战士之怒 移动速度加成、物品基础属性、强化增幅"
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": ""
+          },
+          {
+            "id": "item_satanic",
+            "mods": ""
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "战斗专注 冷却时间降低 ×2、旋风飞斧（近战） 伤害、热血战魂 每层效果攻速加成"
+          },
+          {
+            "id": "item_moon_shard",
+            "mods": ""
+          },
+          {
+            "id": "item_hydras_breath",
+            "mods": "狂战士之怒 额外技能等级、热血战魂 每层效果攻速加成"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_berserkers_kit",
+          "item_dark_carnival_relic_oyo_malt_draught",
+          "item_dark_carnival_relic_eldwurms_heart"
+        ]
+      },
+      {
+        "post": 742,
+        "rank": 4,
+        "level": 5,
+        "role": "前排 · 近战飞斧",
+        "gear": [
+          {
+            "id": "item_satanic",
+            "mods": "旋风飞斧（近战） 作用范围"
+          },
+          {
+            "id": "item_butterfly",
+            "mods": "狂战士之怒 诱捕概率"
+          },
+          {
+            "id": "item_sange_and_yasha",
+            "mods": "旋风飞斧（近战） 作用范围、旋风飞斧（近战） 伤害、鱼竿 伤害格挡、强化增幅"
+          },
+          {
+            "id": "item_berserkers_sabatons",
+            "mods": "热血战魂 每层效果攻速加成 ×2"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "物品基础属性 ×2"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": ""
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_kraken_shell",
+          "item_dark_carnival_relic_dark_rift_scythe",
+          "item_dark_carnival_relic_kazurai_katana"
+        ]
+      }
+    ],
+    "ursa": [
+      {
+        "post": 705,
+        "rank": 9,
+        "level": 5,
+        "role": "大哥 · 太刀连击",
+        "gear": [
+          {
+            "id": "item_bfury",
+            "mods": "超强力量 攻击速度提升"
+          },
+          {
+            "id": "item_sange_and_yasha",
+            "mods": "激怒 承受伤害降低"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "物品基础属性 ×2"
+          },
+          {
+            "id": "item_harpoon",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_echo_sabre"
+          },
+          {
+            "id": "item_slippers_of_the_abyss",
+            "mods": "怒意狂击 最大叠加层数、物品主动技能"
+          },
+          {
+            "id": "item_satanic",
+            "mods": "物品主动技能、激怒 承受伤害降低"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_bear_scouts_sash",
+          "item_dark_carnival_relic_blade_dance",
+          "item_dark_carnival_relic_dark_rift_scythe"
+        ]
+      },
+      {
+        "post": 343,
+        "rank": 1,
+        "level": 5,
+        "role": "前排 · 震地激怒",
+        "gear": [
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "震撼大地 作用范围、超强力量 攻击速度提升"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "激怒 承受伤害降低"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "激怒 承受伤害降低"
+          },
+          {
+            "id": "item_slippers_of_the_abyss",
+            "mods": "震撼大地 AbilityDamage、横行之爪 冷却时间降低 ×3、强化增幅"
+          },
+          {
+            "id": "item_watchers_gaze",
+            "mods": "震撼大地 作用范围 ×2、震撼大地 AbilityDamage"
+          },
+          {
+            "id": "item_mjollnir",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_gloves"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_rampage_paws",
+          "item_dark_carnival_relic_dirty_claws"
+        ]
+      }
+    ],
+    "venomancer": [
+      {
+        "post": 559,
+        "rank": 2,
+        "level": 5,
+        "role": "大哥 · 毒刺普攻",
+        "gear": [
+          {
+            "id": "item_slippers_of_the_abyss",
+            "mods": "蛇发女妖宝石 魔法吸取 ×2、瘴气 施法距离、蛇吻 持续时间"
+          },
+          {
+            "id": "item_hydras_breath",
+            "mods": "瘟疫守卫 冷却时间降低、毒刺 每秒伤害、蛇发女妖宝石 魔法吸取"
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": "毒刺 每秒伤害、物品额外充能"
+          },
+          {
+            "id": "item_devastator",
+            "mods": "",
+            "basis": "replace",
+            "original": "item_blink"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "蛇吻 持续时间、物品基础属性、瘴气 施法距离"
+          },
+          {
+            "id": "item_dc_trickster_cloak",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_shawl"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_gorgons_gem"
+        ]
+      },
+      {
+        "post": 954,
+        "rank": 3,
+        "level": 5,
+        "role": "辅助 · 连锁清场",
+        "gear": [
+          {
+            "id": "item_dc_trickster_cloak",
+            "mods": "瘟疫守卫 冷却时间降低、秘湮地狱锁链 共享伤害、强化增幅"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "恶性瘟疫 初始伤害 ×2、瘴气 施法距离、恶性瘟疫 冷却时间降低"
+          },
+          {
+            "id": "item_slippers_of_the_abyss",
+            "mods": "瘴气 施法距离、王之钳 属性总和转为伤害、恶性瘟疫 冷却时间降低、瘟疫守卫 冷却时间降低"
+          },
+          {
+            "id": "item_shivas_guard",
+            "mods": "秘湮地狱锁链 共享伤害"
+          },
+          {
+            "id": "item_dc_vermillion_robe",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_radiance"
+          },
+          {
+            "id": "item_bloodstone",
+            "mods": "恶性瘟疫 初始伤害、蛇吻 初始治疗、瘟疫守卫 守卫攻击力"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_caustic_finale",
+          "item_dark_carnival_relic_fatal_bonds"
+        ]
+      }
+    ],
+    "void_spirit": [
+      {
+        "post": 141,
+        "rank": 2,
+        "level": 5,
+        "role": "大哥 · 共鸣护盾",
+        "gear": [
+          {
+            "id": "item_satanic",
+            "mods": ""
+          },
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_power_treads"
+          },
+          {
+            "id": "item_dc_princes_knife",
+            "mods": "",
+            "basis": "upgrade",
+            "original": "item_mage_slayer"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "回荡手套 护盾转为攻击速度、内在优势 次级属性加成"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": "强化增幅、回荡手套 护盾转为攻击速度、共鸣脉冲 基础伤害护盾、共鸣脉冲 额外技能等级"
+          },
+          {
+            "id": "item_ultimate_scepter",
+            "mods": "异化 AbilityDamage"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_reverberating_gloves"
+        ]
+      },
+      {
+        "post": 560,
+        "rank": 1,
+        "level": 5,
+        "role": "输出 · 残焰清场",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "太虚之径 AbilityChargeRestoreTime ×2、内在优势 次级属性加成、太虚之径 距离"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "炘之烈焰 主属性转为伤害、炘之烈焰 主属性转为冲刺伤害 ×2、物品基础属性 ×2、强化增幅"
+          },
+          {
+            "id": "item_octarine_core",
+            "mods": ""
+          },
+          {
+            "id": "item_bloodstone",
+            "mods": "内在优势 次级属性加成、共鸣脉冲 伤害"
+          },
+          {
+            "id": "item_devastator",
+            "mods": "太虚之径 AbilityChargeRestoreTime"
+          },
+          {
+            "id": "item_butterfly",
+            "mods": "炘之烈焰 主属性转为冲刺伤害"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_fire_remnant",
+          "item_dark_carnival_relic_jaw_of_the_vile"
+        ]
+      }
+    ],
+    "windrunner": [
+      {
+        "post": 686,
+        "rank": 16,
+        "level": 5,
+        "role": "大哥 · 旋风扫射",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "束缚击 伤害、一路顺风 每层叠加移动速度加成、侧翼机枪 攻击间隔、集中火力 持续时间"
+          },
+          {
+            "id": "item_satanic",
+            "mods": "集中火力 攻击力/技能伤害降低"
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": "风行 移动速度加成"
+          },
+          {
+            "id": "item_wind_waker",
+            "mods": "集中火力 冷却时间降低"
+          },
+          {
+            "id": "item_hydras_breath",
+            "mods": "强力击 额外伤害"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "物品基础属性、强化增幅"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_side_gunner",
+          "item_dark_carnival_relic_goblins_greed"
+        ]
+      },
+      {
+        "post": 440,
+        "rank": 20,
+        "level": 5,
+        "role": "辅助 · 全队闪避",
+        "gear": [
+          {
+            "id": "item_treads_of_ermacor",
+            "mods": "风行 冷却时间降低、晴风细绳 效果持续时间、集中火力 冷却时间降低、束缚击 伤害"
+          },
+          {
+            "id": "item_greater_crit",
+            "mods": "束缚击 束缚时间、风行 持续时间、带刃箭羽 攻击伤害"
+          },
+          {
+            "id": "item_dc_spell_prism",
+            "mods": "带刃箭羽 攻击伤害"
+          },
+          {
+            "id": "item_dc_trident",
+            "mods": "带刃箭羽 攻击伤害、风行 额外技能等级、物品基础属性"
+          },
+          {
+            "id": "item_dc_ballista",
+            "mods": "物品额外充能、晴风细绳 效果持续时间、风行 移动速度加成、强力击 弩箭宽度"
+          },
+          {
+            "id": "item_black_king_bar",
+            "mods": "束缚击 伤害"
+          }
+        ],
+        "sv": [
+          "item_dark_carnival_relic_bladed_fletchettes",
+          "item_dark_carnival_relic_sunbreeze_twine"
+        ]
+      }
+    ]
+  }
+}
