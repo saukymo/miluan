@@ -2,6 +2,8 @@
 
 《Dota 2》迷乱奇境的非官方桌面助手。按英雄查看对局配装、装备合成、纪念品和强化，模拟齿轮加点，记录 N5 通关与收集进度。图鉴、配装和图标均内置，支持离线使用。
 
+![奇境手册中的电炎绝手配装、装备合成清单和英雄 N5 通关进度](docs/snapfire.png)
+
 ## 下载
 
 - [Windows x64](https://github.com/saukymo/miluan/releases/latest/download/Miluan.exe) · 下载后直接运行，无需另拷数据目录。
