@@ -9,6 +9,7 @@ mod shop;
 #[cfg(test)]
 mod tests;
 mod tools;
+mod updater;
 mod updates;
 mod upgrades;
 use gpui::{div, prelude::*, px, rgb, *};
@@ -177,6 +178,8 @@ impl View {
 }
 #[derive(Clone)]
 enum Act {
+    CheckUpdate,
+    DismissUpdate,
     Go(Tab),
     Filter(usize),
     SkillLevels(String),
@@ -208,6 +211,9 @@ struct Desk {
     rate_slider: Entity<SliderState>,
     balance: Entity<InputState>,
     _events: Vec<Subscription>,
+    checking_update: bool,
+    installed_update: bool,
+    update_notice: Option<String>,
     notice: String,
     locked: bool,
     scroll: ScrollHandle,
@@ -310,10 +316,47 @@ impl Desk {
             rate_slider,
             balance,
             _events: events,
+            checking_update: false,
+            installed_update: false,
+            update_notice: None,
             notice,
             locked,
             scroll: ScrollHandle::new(),
         }
+    }
+    fn check_update(&mut self, manual: bool, cx: &mut Context<Self>) {
+        if self.installed_update {
+            self.update_notice = Some("新版已安装，下次打开生效".into());
+            cx.notify();
+            return;
+        }
+        if manual {
+            self.update_notice = Some("正在检查更新…".into());
+            cx.notify();
+        }
+        if self.checking_update {
+            return;
+        }
+        self.checking_update = true;
+        let task = cx.background_spawn(async { updater::update() });
+        cx.spawn(async move |this, cx| {
+            let result = task.await;
+            let _ = this.update(cx, |this, cx| {
+                this.checking_update = false;
+                let visible = this.update_notice.is_some();
+                this.update_notice = match result {
+                    Ok(Some(version)) => {
+                        this.installed_update = true;
+                        Some(format!("已安装 v{version}，下次打开生效"))
+                    }
+                    Ok(None) if visible => Some("已是最新版本".into()),
+                    Err(e) if visible => Some(format!("更新失败 · {e}")),
+                    _ => None,
+                };
+                cx.notify();
+            });
+        })
+        .detach();
     }
     fn set_calc(&mut self, value: LevelProgress, cx: &mut Context<Self>) {
         if self.s.calc != value {
@@ -345,6 +388,11 @@ impl Desk {
         }
         let mut save = true;
         match a {
+            Act::CheckUpdate => return self.check_update(true, cx),
+            Act::DismissUpdate => {
+                self.update_notice = None;
+                save = false;
+            }
             Act::Go(t) => {
                 self.set_view(View::new(t));
                 save = false
@@ -516,14 +564,27 @@ impl Desk {
             .py_5()
             .gap_1()
             .child(
-                row()
-                    .pl_1()
-                    .pb_3()
-                    .child(img("icons/miluan.png").size(px(if narrow { 26. } else { 30. })))
-                    .child(
-                        txt("奇境手册", GOLD, if narrow { 18. } else { 20. })
-                            .font_weight(FontWeight::BOLD),
-                    ),
+                tap(
+                    row()
+                        .pl_1()
+                        .pb_3()
+                        .rounded_md()
+                        .child(img("icons/miluan.png").size(px(if narrow { 26. } else { 30. })))
+                        .child(
+                            txt("奇境手册", GOLD, if narrow { 18. } else { 20. })
+                                .font_weight(FontWeight::BOLD),
+                        ),
+                    Act::CheckUpdate,
+                    cx,
+                )
+                .tooltip(|w, cx| {
+                    gpui_component::tooltip::Tooltip::new(concat!(
+                        "奇境手册 v",
+                        env!("CARGO_PKG_VERSION"),
+                        " · 检查更新"
+                    ))
+                    .build(w, cx)
+                }),
             );
         for tab in [
             Tab::Play,
@@ -594,6 +655,14 @@ impl Render for Desk {
                     .when(!self.notice.is_empty(), |d| {
                         d.child(txt(self.notice.clone(), GOLD, 13.))
                     })
+                    .when_some(self.update_notice.as_ref(), |d, message| {
+                        d.child(
+                            row()
+                                .flex_none()
+                                .child(txt(message.clone(), TEAL, 14.).flex_1())
+                                .child(button("关闭", Act::DismissUpdate, false, cx)),
+                        )
+                    })
                     .child(body),
             )
             .child(quick)
@@ -636,6 +705,16 @@ fn mac_menu(cx: &mut App) {
     ]);
 }
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--check-update") {
+        match updater::check_only() {
+            Ok(version) => println!("v{version}"),
+            Err(e) => {
+                eprintln!("{e}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
     let _ = fs::create_dir_all(storage());
     let log = storage().join("miluan-error.log");
     std::panic::set_hook(Box::new(move |info| {
@@ -665,6 +744,10 @@ fn main() {
         return;
     }
     let dev = std::env::args().any(|a| a == "--dev");
+    let auto_update = !dev
+        && updater::supported()
+        && std::env::var_os("MILUAN_NO_UPDATE").is_none()
+        && !std::env::args().any(|a| a == "--no-update");
     let title = if dev {
         "奇境手册 · 开发版"
     } else {
@@ -699,7 +782,13 @@ fn main() {
             },
             |w, cx| {
                 w.set_window_title(title);
-                let v = cx.new(|cx| Desk::new(db, w, cx));
+                let v = cx.new(|cx| {
+                    let mut desk = Desk::new(db, w, cx);
+                    if auto_update {
+                        desk.check_update(false, cx);
+                    }
+                    desk
+                });
                 cx.new(|cx| Root::new(v, w, cx))
             },
         )

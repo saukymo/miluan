@@ -18,6 +18,10 @@ mkdir -p "$bundle/Contents/MacOS" "$res" "$stage/Miluan.iconset"
 cp target/release/miluan "$bundle/Contents/MacOS/"
 plutil -lint macos/Info.plist
 cp macos/Info.plist "$bundle/Contents/"
+version=$(sed -n 's/^version = "\([^"]*\)"$/\1/p' Cargo.toml | head -1)
+test -n "$version"
+plutil -replace CFBundleShortVersionString -string "$version" "$bundle/Contents/Info.plist"
+plutil -replace CFBundleVersion -string "$version" "$bundle/Contents/Info.plist"
 for n in 16 32 128 256 512; do
   sips -z "$n" "$n" data/miluan.png --out "$stage/Miluan.iconset/icon_${n}x${n}.png" >/dev/null
   sips -z "$((2*n))" "$((2*n))" data/miluan.png --out "$stage/Miluan.iconset/icon_${n}x${n}@2x.png" >/dev/null
