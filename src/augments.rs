@@ -1,3 +1,4 @@
+use super::library::{section_heroes, souvenir_sections};
 use super::*;
 
 // In order of rarity, from common through ancient.
@@ -186,57 +187,7 @@ fn grid(columns: usize, cards: impl IntoIterator<Item = (Div, usize)>) -> Div {
     )
 }
 
-fn augment_heroes<'a>(
-    db: &'a Catalog,
-    selected: &'a str,
-) -> impl Iterator<Item = (&'a String, &'a Hero)> {
-    shop::QUICK_GROUPS
-        .into_iter()
-        .flat_map(|(attr, _)| db.hero_group(attr))
-        .filter(move |(key, _)| selected.is_empty() || *key == selected)
-}
-
-struct SouvenirSection<'a> {
-    owner: Option<&'a str>,
-    items: Vec<(&'a String, &'a Item)>,
-}
-
-fn souvenir_sections<'a>(
-    db: &'a Catalog,
-    selected: &'a str,
-) -> impl Iterator<Item = SouvenirSection<'a>> {
-    let mut groups = std::collections::BTreeMap::new();
-    for (key, item) in db.items_for(selected, true) {
-        if !item.augments.is_empty() {
-            groups
-                .entry(item.exclusive_to.as_deref())
-                .or_insert_with(Vec::new)
-                .push((key, item));
-        }
-    }
-    augment_heroes(db, selected)
-        .map(|(key, _)| Some(key.as_str()))
-        .chain([None])
-        .filter_map(move |owner| {
-            groups
-                .remove(&owner)
-                .map(|items| SouvenirSection { owner, items })
-        })
-}
-
 impl Desk {
-    fn augment_heading(&self, owner: Option<&str>) -> Div {
-        let mut heading = row().flex_none();
-        if let Some(key) = owner {
-            heading = heading
-                .child(self.icon(key, 26.))
-                .child(bold(self.db.heroes[key].name.clone(), 17.));
-        } else {
-            heading = heading.child(bold("通用", 17.));
-        }
-        heading.child(fill().h(px(1.)).bg(rgb(LINE)))
-    }
-
     fn augment_card(
         &self,
         key: &str,
@@ -300,14 +251,14 @@ impl Desk {
         let mut list = self.surface().gap_4();
         let mut n = 0;
         if self.v.filter == 0 {
-            for (k, h) in augment_heroes(&self.db, &self.s.hero) {
+            for (k, h) in section_heroes(&self.db, &self.s.hero) {
                 let skills = h.skills.iter().filter(|s| !s.augments.is_empty());
                 let count: usize = skills.clone().map(|s| s.augments.len()).sum();
                 if count == 0 {
                     continue;
                 }
                 n += count;
-                list = list.child(self.augment_heading(Some(k)));
+                list = list.child(self.section_heading(Some(k)));
                 list = list.child(grid(
                     columns,
                     skills.map(|s| {
@@ -329,7 +280,9 @@ impl Desk {
                 ));
             }
         } else if self.v.filter == 1 {
-            for section in souvenir_sections(&self.db, &self.s.hero) {
+            for section in
+                souvenir_sections(&self.db, &self.s.hero, |item| !item.augments.is_empty())
+            {
                 let cards = section.items.into_iter().map(|(k, x)| {
                     n += x.augments.len();
                     let title = card_header(self.icon(k, 32.), &x.name);
@@ -340,7 +293,7 @@ impl Desk {
                     )
                 });
                 list = list
-                    .child(self.augment_heading(section.owner))
+                    .child(self.section_heading(section.owner))
                     .child(grid(columns, cards));
             }
         } else {
@@ -386,13 +339,13 @@ impl Desk {
 #[cfg(test)]
 mod tests {
     use super::{
-        Catalog, augment_heroes, item_key, level_stats, level_table, skill_key, souvenir_sections,
+        Catalog, item_key, level_stats, level_table, section_heroes, skill_key, souvenir_sections,
         tier_labels, tiers,
     };
     use std::{collections::BTreeSet, path::Path};
 
     #[test]
-    fn augment_sections_follow_quick_selection_and_end_with_shared_souvenirs() {
+    fn both_souvenir_lists_follow_quick_selection_and_end_with_shared_items() {
         let db = Catalog::read(Path::new("data/catalog.json")).unwrap();
         let order: Vec<_> = crate::shop::QUICK_GROUPS
             .into_iter()
@@ -407,32 +360,37 @@ mod tests {
                 .filter(|k| selected.is_empty() || *k == selected)
                 .collect();
             assert!(
-                augment_heroes(&db, selected)
+                section_heroes(&db, selected)
                     .map(|(k, _)| k.as_str())
                     .eq(expected.iter().copied())
             );
-            let sections: Vec<_> = souvenir_sections(&db, selected).collect();
-            assert!(
-                sections
-                    .iter()
-                    .map(|s| s.owner)
-                    .eq(expected.into_iter().map(Some).chain([None]))
-            );
-            let mut seen = BTreeSet::new();
-            for section in sections {
-                assert!(!section.items.is_empty());
-                for (id, item) in section.items {
-                    assert_eq!(section.owner, item.exclusive_to.as_deref());
-                    assert!(seen.insert(id));
+            for only_augmented in [false, true] {
+                let include =
+                    |item: &crate::model::Item| !only_augmented || !item.augments.is_empty();
+                let sections: Vec<_> = souvenir_sections(&db, selected, include).collect();
+                assert!(
+                    sections.iter().map(|s| s.owner).eq(expected
+                        .iter()
+                        .copied()
+                        .map(Some)
+                        .chain([None]))
+                );
+                let mut seen = BTreeSet::new();
+                for section in sections {
+                    assert!(!section.items.is_empty());
+                    for (id, item) in section.items {
+                        assert_eq!(section.owner, item.exclusive_to.as_deref());
+                        assert!(seen.insert(id));
+                    }
                 }
+                let available = db
+                    .items_for(selected, true)
+                    .into_iter()
+                    .filter(|(_, item)| include(item))
+                    .map(|(id, _)| id)
+                    .collect();
+                assert_eq!(seen, available);
             }
-            let available = db
-                .items_for(selected, true)
-                .into_iter()
-                .filter(|(_, item)| !item.augments.is_empty())
-                .map(|(id, _)| id)
-                .collect();
-            assert_eq!(seen, available);
         }
     }
 

@@ -20,7 +20,58 @@ pub(super) fn body() -> Div {
 pub(super) fn empty() -> Div {
     card().child(muted("当前筛选下没有条目。"))
 }
+pub(super) fn section_heroes<'a>(
+    db: &'a Catalog,
+    selected: &'a str,
+) -> impl Iterator<Item = (&'a String, &'a Hero)> {
+    shop::QUICK_GROUPS
+        .into_iter()
+        .flat_map(|(attr, _)| db.hero_group(attr))
+        .filter(move |(key, _)| selected.is_empty() || *key == selected)
+}
+
+pub(super) struct SouvenirSection<'a> {
+    pub(super) owner: Option<&'a str>,
+    pub(super) items: Vec<(&'a String, &'a Item)>,
+}
+
+pub(super) fn souvenir_sections<'a>(
+    db: &'a Catalog,
+    selected: &'a str,
+    include: impl Fn(&Item) -> bool,
+) -> impl Iterator<Item = SouvenirSection<'a>> {
+    let mut groups = std::collections::BTreeMap::new();
+    for (key, item) in db.items_for(selected, true) {
+        if include(item) {
+            groups
+                .entry(item.exclusive_to.as_deref())
+                .or_insert_with(Vec::new)
+                .push((key, item));
+        }
+    }
+    section_heroes(db, selected)
+        .map(|(key, _)| Some(key.as_str()))
+        .chain([None])
+        .filter_map(move |owner| {
+            groups
+                .remove(&owner)
+                .map(|items| SouvenirSection { owner, items })
+        })
+}
+
 impl Desk {
+    pub(super) fn section_heading(&self, owner: Option<&str>) -> Div {
+        let mut heading = row().flex_none();
+        if let Some(key) = owner {
+            heading = heading
+                .child(self.icon(key, 26.))
+                .child(bold(self.db.heroes[key].name.clone(), 17.));
+        } else {
+            heading = heading.child(bold("通用", 17.));
+        }
+        heading.child(fill().h(px(1.)).bg(rgb(LINE)))
+    }
+
     pub fn mark(&self, k: &str, label: &str, cx: &Context<Self>) -> Stateful<Div> {
         let set = self.s.collected.contains(k);
         button(
@@ -117,10 +168,70 @@ impl Desk {
             )
             .child(list)
     }
+    fn item_row(&self, k: &str, x: &Item) -> Div {
+        let recipe = if let Some(r) = x.routes.first() {
+            let mut l = r
+                .iter()
+                .map(|p| self.db.items[p].name.clone())
+                .collect::<Vec<_>>();
+            if x.scroll > 0 {
+                l.push(format!("卷轴 {}", x.scroll))
+            }
+            l.join("  +  ")
+        } else if x.kind == "event" {
+            "奇遇获得，无法购买".into()
+        } else {
+            x.lines.first().cloned().unwrap_or_else(|| x.en.clone())
+        };
+        let recorded = self.s.collected.contains(k);
+        row()
+            .when(x.is_sv() || x.is_ant(), |r| collection_border(r, recorded))
+            .flex_none()
+            .p_3()
+            .bg(rgb(PANEL))
+            .rounded_lg()
+            .child(self.icon(k, 44.))
+            .child(
+                col()
+                    .gap_0()
+                    .flex_1()
+                    .min_w_0()
+                    .child(
+                        row()
+                            .child(bold(x.name.clone(), 16.))
+                            .child(if let Some(owner) = &x.exclusive_to {
+                                badge(format!("{}专属", self.db.heroes[owner].name), TEAL)
+                            } else {
+                                badge(x.label(), if x.is_ant() { GOLD } else { DIM })
+                            })
+                            .when(x.slots > 0, |r| r.child(muted(format!("{} 孔", x.slots))))
+                            .when(x.routes.len() > 1, |r| {
+                                r.child(badge(format!("{} 种配方", x.routes.len()), TEAL))
+                            })
+                            .when(recorded, |r| r.child(txt("✓", TEAL, 14.))),
+                    )
+                    .child(muted(recipe)),
+            )
+            .child(txt(num(x.price), GOLD, 15.).flex_none())
+    }
     pub fn items(&self, cx: &Context<Self>) -> Div {
         let sv = self.v.tab == Tab::Souvenirs;
-        let mut xs = self.db.items_for(&self.s.hero, sv);
-        if !sv {
+        let mut list = self.surface().gap_2();
+        let mut count = 0;
+        if sv {
+            list = list.gap_4();
+            for section in souvenir_sections(&self.db, &self.s.hero, |_| true) {
+                count += section.items.len();
+                let rows = section
+                    .items
+                    .into_iter()
+                    .map(|(key, item)| self.item_row(key, item));
+                list = list
+                    .child(self.section_heading(section.owner))
+                    .child(col().flex_none().gap_2().children(rows));
+            }
+        } else {
+            let mut xs = self.db.items_for(&self.s.hero, false);
             xs.retain(|(_, x)| match self.v.filter {
                 0 => true,
                 1 => x.is_ant(),
@@ -128,58 +239,11 @@ impl Desk {
                 _ => x.kind == "part",
             });
             xs.sort_by_key(|(_, x)| (!x.is_ant(), x.kind == "part"));
+            count = xs.len();
+            list = list.children(xs.into_iter().map(|(key, item)| self.item_row(key, item)));
         }
-        let mut list = self.surface().gap_2();
-        if xs.is_empty() {
+        if count == 0 {
             list = list.child(empty());
-        }
-        let count = xs.len();
-        for (k, x) in xs {
-            let recipe = if let Some(r) = x.routes.first() {
-                let mut l = r
-                    .iter()
-                    .map(|p| self.db.items[p].name.clone())
-                    .collect::<Vec<_>>();
-                if x.scroll > 0 {
-                    l.push(format!("卷轴 {}", x.scroll))
-                }
-                l.join("  +  ")
-            } else if x.kind == "event" {
-                "奇遇获得，无法购买".into()
-            } else {
-                x.lines.first().cloned().unwrap_or_else(|| x.en.clone())
-            };
-            let recorded = self.s.collected.contains(k);
-            let r = row()
-                .when(sv || x.is_ant(), |r| collection_border(r, recorded))
-                .flex_none()
-                .p_3()
-                .bg(rgb(PANEL))
-                .rounded_lg()
-                .child(self.icon(k, 44.))
-                .child(
-                    col()
-                        .gap_0()
-                        .flex_1()
-                        .min_w_0()
-                        .child(
-                            row()
-                                .child(bold(x.name.clone(), 16.))
-                                .child(if let Some(owner) = &x.exclusive_to {
-                                    badge(format!("{}专属", self.db.heroes[owner].name), TEAL)
-                                } else {
-                                    badge(x.label(), if x.is_ant() { GOLD } else { DIM })
-                                })
-                                .when(x.slots > 0, |r| r.child(muted(format!("{} 孔", x.slots))))
-                                .when(x.routes.len() > 1, |r| {
-                                    r.child(badge(format!("{} 种配方", x.routes.len()), TEAL))
-                                })
-                                .when(recorded, |r| r.child(txt("✓", TEAL, 14.))),
-                        )
-                        .child(muted(recipe)),
-                )
-                .child(txt(num(x.price), GOLD, 15.).flex_none());
-            list = list.child(r);
         }
         body()
             .child(
