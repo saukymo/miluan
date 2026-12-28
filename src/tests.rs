@@ -25,9 +25,9 @@ fn counts_and_modes() {
         .collect();
     assert_eq!(posts.len(), 62);
     for (kind, count) in [
-        ("ant", 25),
+        ("ant", 36),
         ("shop", 38),
-        ("part", 119),
+        ("part", 108),
         ("souvenir", 184),
         ("locked", 2),
         ("event", 1),
@@ -607,4 +607,68 @@ fn bonuses_keep_flat_and_percentage_modifiers_separate() {
         let names = route.nodes.iter().map(|n| &n.name).collect::<BTreeSet<_>>();
         assert_eq!(full(&route.name).len(), names.len());
     }
+    assert_eq!(
+        super::upgrades::ROWS,
+        [
+            "强化",
+            "相关资源",
+            "进攻",
+            "技能",
+            "生存",
+            "商店",
+            "折扣",
+            "运气"
+        ]
+    );
+    let mut ordered: Vec<_> = c.trees.iter().map(|r| r.name.as_str()).collect();
+    ordered.sort_by_key(|name| {
+        super::upgrades::ROWS
+            .iter()
+            .position(|row| row == name)
+            .unwrap()
+    });
+    assert_eq!(ordered, super::upgrades::ROWS);
+}
+
+#[test]
+fn non_final_antiques_appear_in_antique_lists_without_becoming_final_gear() {
+    let c = db();
+    let non_final = [
+        "item_dc_vambrace",
+        "item_necronomicon",
+        "item_necronomicon_2",
+        "item_necronomicon_3",
+        "item_dc_enchanted_quiver",
+        "item_dc_fairy_trinket",
+        "item_dc_quickening_charm",
+        "item_vampire_fangs",
+        "item_broom_handle",
+        "item_pelt_of_the_old_wolf",
+        "item_dc_keen_optic",
+    ];
+    let all_antiques: BTreeSet<_> = c
+        .items_for("", false)
+        .into_iter()
+        .filter(|(_, x)| x.is_ant())
+        .map(|(k, _)| k.as_str())
+        .collect();
+    assert_eq!(all_antiques.len(), 37);
+    for id in non_final {
+        let item = &c.items[id];
+        assert_eq!(item.kind, "ant");
+        assert!(item.is_ant());
+        assert!(all_antiques.contains(id));
+        for h in c.heroes.values() {
+            assert!(!c.is_final(h, id), "{id} should not be final");
+        }
+    }
+    let axe_antiques: BTreeSet<_> = c
+        .items_for("axe", false)
+        .into_iter()
+        .filter(|(_, x)| x.is_ant())
+        .map(|(k, _)| k.as_str())
+        .collect();
+    assert!(axe_antiques.contains("item_dc_vambrace"));
+    assert!(axe_antiques.contains("item_broom_handle"));
+    assert!(!axe_antiques.contains("item_necronomicon"));
 }

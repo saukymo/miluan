@@ -351,7 +351,11 @@ fn compatible(current: &Catalog, new: &Catalog) -> bool {
     new.build >= current.build
         && new.date >= current.date
         && new.hot >= current.hot
-        && current.items.keys().eq(new.items.keys())
+        && current
+            .items
+            .iter()
+            .map(|(k, x)| (k, &x.kind))
+            .eq(new.items.iter().map(|(k, x)| (k, &x.kind)))
         && current.heroes.keys().eq(new.heroes.keys())
 }
 

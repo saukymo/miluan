@@ -70,15 +70,15 @@ pub(super) fn symbol(name: &str) -> Option<&'static [u8]> {
 }
 
 // Top to bottom in the client's blessings map, independent of catalog order.
-const ROWS: [&str; 8] = [
-    "运气",
-    "折扣",
-    "商店",
-    "生存",
-    "技能",
-    "进攻",
-    "相关资源",
+pub(super) const ROWS: [&str; 8] = [
     "强化",
+    "相关资源",
+    "进攻",
+    "技能",
+    "生存",
+    "商店",
+    "折扣",
+    "运气",
 ];
 
 fn gear(node: &Upgrade, diameter: f32, lit: bool, selected: bool) -> Div {

@@ -168,7 +168,7 @@ impl Desk {
             )
             .child(list)
     }
-    fn item_row(&self, k: &str, x: &Item) -> Div {
+    fn item_row(&self, k: &str, x: &Item, cx: &Context<Self>) -> Div {
         let recipe = if let Some(r) = x.routes.first() {
             let mut l = r
                 .iter()
@@ -184,7 +184,9 @@ impl Desk {
             x.lines.first().cloned().unwrap_or_else(|| x.en.clone())
         };
         let recorded = self.s.collected.contains(k);
+        let group = SharedString::from(format!("item-{k}"));
         row()
+            .when(x.kind == "ant", |r| r.group(group.clone()))
             .when(x.is_sv() || x.is_ant(), |r| collection_border(r, recorded))
             .flex_none()
             .p_3()
@@ -212,7 +214,21 @@ impl Desk {
                     )
                     .child(muted(recipe)),
             )
-            .child(txt(num(x.price), GOLD, 15.).flex_none())
+            .when(x.kind == "ant", |r| {
+                r.child(
+                    div()
+                        .flex_none()
+                        .invisible()
+                        .group_hover(group, |s| s.visible())
+                        .child(self.mark(k, "已合成", cx)),
+                )
+            })
+            .child(
+                txt(num(x.price), GOLD, 15.)
+                    .w(px(48.))
+                    .text_right()
+                    .flex_none(),
+            )
     }
     pub fn items(&self, cx: &Context<Self>) -> Div {
         let sv = self.v.tab == Tab::Souvenirs;
@@ -225,7 +241,7 @@ impl Desk {
                 let rows = section
                     .items
                     .into_iter()
-                    .map(|(key, item)| self.item_row(key, item));
+                    .map(|(key, item)| self.item_row(key, item, cx));
                 list = list
                     .child(self.section_heading(section.owner))
                     .child(col().flex_none().gap_2().children(rows));
@@ -240,7 +256,10 @@ impl Desk {
             });
             xs.sort_by_key(|(_, x)| (!x.is_ant(), x.kind == "part"));
             count = xs.len();
-            list = list.children(xs.into_iter().map(|(key, item)| self.item_row(key, item)));
+            list = list.children(
+                xs.into_iter()
+                    .map(|(key, item)| self.item_row(key, item, cx)),
+            );
         }
         if count == 0 {
             list = list.child(empty());
